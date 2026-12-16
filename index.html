@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 淡水跨年煙火實戰地圖｜地形 × 風向 避煙排名｜永義海樂地店 張鈞凱</title>
+  <title>2027 淡水跨年煙火實戰地圖｜地形 × 風向 雙情境評分｜永義海樂地店 張鈞凱</title>
 
   <!-- Open Graph 社群分享預覽標籤（貼到 LINE / FB / Threads 會顯示完整標題與摘要） -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2027 淡水跨年煙火實戰地圖｜避開東北季風吃煙雷區" />
+  <meta property="og:title" content="2027 淡水跨年煙火實戰地圖｜東北風與無風觀賞比較" />
   <meta property="og:description" content="淡水、八里十處觀賞點，依東北季風情境與地形試算視角，提供避煙參考。永義房屋淡水海樂地加盟店・張鈞凱製作。" />
 
   <!--
@@ -1223,10 +1223,40 @@ svg.leaflet-image-layer.leaflet-interactive path {
       #ranking-sidebar:not(.collapsed-mobile) #drawer-bar { flex-basis:74px; }
       #ranking-sidebar > div:last-child { padding-bottom:calc(8px + env(safe-area-inset-bottom,0px)); }
     }
+    #ranking-sidebar{height:calc(100dvh - 24px)}
+    #sidebar-content{min-height:0;position:relative;overscroll-behavior:contain}
+    .pickrow,.twoscores,.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .pickrow{grid-template-columns:1fr 1fr auto}
+    .pickrow button,.pickrow select,.twoscores>div,.method-btn{border:1px solid #38546c;background:#102439;color:#bdd4e4;border-radius:9px;padding:7px 4px;font-size:12px;text-align:center;font-weight:700}
+    .pickrow button[aria-pressed=true],.twoscores .chosen{color:#092237;background:#7ee2fa;border-color:#acf3ff}
+    .pickrow button:nth-child(2)[aria-pressed=true],.twoscores .chosen:nth-child(2){background:#ffda85;border-color:#ffe5a9}
+    .twoscores{margin:10px 0}.twoscores>div{display:flex;align-items:center;justify-content:space-evenly;padding:3px}
+    .twoscores b{font-size:21px;font-variant-numeric:tabular-nums}
+    .facts{gap:8px 4px;font-size:11px;color:#a4bfd3}.facts b{display:block;color:#f1f6fc;font-size:12px;line-height:1.6}
+    .verdict{font-size:12px;color:#8cebd3;font-weight:700;margin-top:10px;border-top:1px solid #33475b;padding-top:8px}
+    .site-note,.breakdown{font-size:12px;line-height:1.65;color:#d0deec;margin-top:5px}
+    .breakdown summary,.method-btn,#how a{color:#94e4ff;cursor:pointer}
+    .method-btn{border:0;background:none;padding:2px;text-decoration:underline}
+    #how{margin:auto;background:#102339;color:#e4eef7;padding:18px;border:1px solid #4c748c;border-radius:16px;width:min(92vw,510px);max-height:80dvh;overflow:auto;font-size:14px;line-height:1.7}
+    #how::backdrop{background:#010b19ba}#how p{margin:10px 0}#how b{color:#89e9ff}#how button{background:#ffda85;color:#0b2236;padding:7px 17px;border-radius:9px;font-weight:bold}
+    @media(max-width:767px){#ranking-sidebar{height:85dvh;max-height:85dvh}#ranking-sidebar.collapsed-mobile #sidebar-content{visibility:hidden}}
+    @media(max-height:530px){#ranking-sidebar .md\:block,#ranking-sidebar>div:last-child{display:none}#ranking-sidebar{height:97dvh;max-height:97dvh}}
+    @media(max-width:430px){#brand{top:52px}.facts b{font-size:11px}}
   </style>
 </head>
 <body class="relative select-none">
 
+  <dialog id="how"><form method="dialog" style="float:right"><button>關閉</button></form>
+    <strong style="font-size:17px">怎麼算這 100 分？</strong>
+    <p>這是自訂觀賞比較，編號固定，清單依所選情境排序。同分並列。預設東北風，並非當晚預報。煙火沿用原圖約 2.23 公里的模擬線。高度選單代表假設的煙火中心離水面高度，不是官方施放資料。</p>
+    <p><b>全景 30 分</b>　沿線等距取 41 點，視線通過比例 × 街景開闊係數 × 水平取景比例 × 30。水平取景以 90° 為比較框，超過時用 90 除以張角。只比較煙火中心，未加上花火外緣。開闊係數為街景主觀估計，考量樹列、建物、山稜等。</p>
+    <p><b>展幅與距離 20 分</b>　水平張角達 45° 得 15 分，較小則等比例扣分。距中點 1.8 公里內得 5 分，更遠按距離反比。能同框不代表左右展幅大。</p>
+    <p><b>仰俯 10 分</b>　以地面估算海拔加眼高 1.6 m，計算相對煙火的高差與水平距離之反正切。全線最大仰俯角在 30° 內得滿分，至 90° 線性遞減。</p>
+    <p><b>空間 10 分</b>　依衛星圖比例尺及街景概估局部長寬，假設可用比例後換算站位。分數為淨面積除以 800 m² 後開平方 × 10，上限 10。未實測、未核對疏散與管制，不能作為入場或安全容量。步道及自行車道須保留通行。</p>
+    <p><b>地勢 5 分</b>　以東西、南北各 100 m 高差估周邊坡角，0° 至 30° 由 5 降至 0。反映周邊起伏，並非腳下鋪面坡度。海拔採各點代表值，非現場測量。地形由 Mapzen Terrarium 約 35 m 網格推算，視線自 120 m 外每 15 m 取樣，採最近格及雙線性內插較保守結果。近岸與橋面誤差較大。</p>
+    <p><b>風煙 25 分</b>　東北風往西南吹。各段至觀賞點方位與西南夾角取餘弦，負值歸零，四次方後取平均為下風指數。25 分扣除指數 × 23。無風假設煙霧滯留，全點給 16 分。僅比較方向，未模擬風速、渦流或實際煙濃度。</p>
+    <p><a href="https://www.tamsui.ntpc.gov.tw/home.jsp?act=be4f48068b2b0031&amp;dataserno=cbfd3772a7547fd5a317310fde71fcfd&amp;id=a6af86d2ea26b816" target="_blank" rel="noopener">淡水區公所活動資訊 ↗</a>　<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">地形資料 ↗</a>　取景與面積參考 Google Maps。開放範圍以現場公告為準。</p>
+  </dialog>
   <!-- 真實航照底圖容器 -->
   <div id="map"></div>
   <div id="map-message" role="status" hidden></div>
@@ -1250,7 +1280,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <!-- 右上角：東北季風羅盤與功能操作列 -->
   <div class="fixed top-3 right-3 z-[1000] flex flex-col items-end gap-2 max-w-[calc(100vw-24px)]">
     <!-- 風向羅盤卡（手機版自動精簡） -->
-    <div class="glass-panel rounded-xl px-3 py-2 hidden sm:flex items-center gap-3">
+    <div id="wind-compass" class="glass-panel rounded-xl px-3 py-2 hidden sm:flex items-center gap-3">
       <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/50 flex items-center justify-center relative shrink-0">
         <i class="fa-solid fa-location-arrow text-sky-300 text-xs" style="transform: rotate(180deg);"></i>
         <span class="absolute -top-1 text-[8px] font-bold text-slate-300">N</span>
@@ -1263,9 +1293,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     <!-- 功能按鈕列 -->
     <div class="flex items-center gap-1.5">
-      <button id="btn-toggle-wind" aria-label="顯示風向模擬" aria-pressed="true" onclick="toggleWindLayer()" class="glass-panel rounded-xl px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 text-sky-300 border border-sky-400/45 hover:bg-slate-800/90 transition-all">
+      <button id="btn-toggle-wind" aria-label="切換東北風與無風評分" aria-pressed="true" onclick="toggleWindLayer()" class="glass-panel rounded-xl px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 text-sky-300 border border-sky-400/45 hover:bg-slate-800/90 transition-all">
         <i class="fa-solid fa-wind"></i>
-        <span class="hidden sm:inline">風向模擬</span>
+        <span id="wind-caption">東北風</span>
       </button>
       <button onclick="copyShareUrl()" class="glass-panel rounded-xl px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 text-emerald-300 border border-emerald-400/40 hover:bg-slate-800/90 transition-all">
         <i class="fa-solid fa-share-nodes"></i>
@@ -1561,9 +1591,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       // 下風處（西南向／八里側）煙霧飄散多邊形
       const smokePlume = [
         ...FW_LINE.slice().reverse(),
-        [25.1560, 121.4345], // 飄往八里渡船頭
-        [25.1595, 121.4240], // 飄往八里左岸公園與漫步廣場
-        [25.1665, 121.4145]  // 飄往挖子尾一帶
+        ...FW_LINE.map(([lat,lon])=>[lat-.00954,lon-.01054])
       ];
 
       L.polygon(smokePlume, {
@@ -1577,10 +1605,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
         .addTo(windLayer);
 
       // 飄煙區標籤
-      L.marker([25.1632, 121.4295], {
+      L.marker([25.1668, 121.4275], {
         icon: L.divIcon({
           className: '',
-          html: '<div class="zone-label" style="--zone-border:rgba(244,63,94,0.65); --zone-text:#fecdd3;">模擬飄煙區（NE → SW）</div>',
+          html: '<div class="zone-label" style="--zone-border:rgba(244,63,94,0.65); --zone-text:#fecdd3;">飄煙方向示意・非影響範圍</div>',
           iconSize: [0, 0],
           iconAnchor: [0, 0]
         })
@@ -1627,161 +1655,71 @@ svg.leaflet-image-layer.leaflet-interactive path {
         id: 'pub-1',
         street: { label: '滬尾藝文園區草地', coords: [25.1765402, 121.4292294], heading: 143, pano: 'CIHM0ogKEICAgICU6dbw4QE' },
         rank: 1,
-        tier: 'tier-s',
-        tierLabel: 'S 級首選',
         name: '滬尾藝文休閒園區・埔頂草坡',
-        side: '淡水端（上風）',
         coords: [25.1763, 121.4292],
-        elevation: '約 18~28m（天然草坡）',
-        windStatus: '上風・飄煙風險較低',
-        windBadge: 'emerald',
-        score: 95,
-        summary: '兼具「上風側飄煙風險較低」與「天然階梯草坡高差」，不怕前排人頭遮擋，視野正對海關碼頭至油車口段火網。',
-        tip: '建議站草坡中上段靠西側開闊處，避開園區樹木與建築轉角即可獲得極佳清澈視角。'
       },
       {
         id: 'pub-2',
         street: { label: '海關碼頭河岸步道', coords: [25.1742057, 121.4325272], heading: 155, pano: 'CIABIhDEM3YZhcqAVnXcnmdXCBGa' },
         rank: 2,
-        tier: 'tier-s',
-        tierLabel: 'S 級首選',
         name: '淡水海關碼頭・河岸草皮',
-        side: '淡水端（上風）',
         coords: [25.1746, 121.4326],
-        elevation: '約 4m（開闊平地）',
-        windStatus: '上風・飄煙風險較低',
-        windBadge: 'emerald',
-        score: 92,
-        summary: '位處 2 公里火網中北段正上風側，煙霧可能往對岸飄移，搭配紅磚洋樓與寬闊草皮，適合親子與攝影。',
-        tip: '腹地廣且無高樹擋河面，但跨年人潮眾多，建議提早卡位河岸第一排。'
       },
       {
         id: 'pub-3',
         street: { label: '油車口河岸木棧道', coords: [25.1759437, 121.4260211], heading: 120, pano: 'CIABIhD-x0ULNDOmwf550G1nLZ4k' },
         rank: 3,
-        tier: 'tier-a',
-        tierLabel: 'A 級推薦',
         name: '油車口木棧道河岸',
-        side: '淡水端（上風）',
         coords: [25.1759437, 121.4260211],
-        elevation: '約 3m（河岸步道）',
-        windStatus: '上風・飄煙風險較低',
-        windBadge: 'emerald',
-        score: 89,
-        summary: '2027 煙火軸線北端上風側，最大優勢是可同時將「淡江大橋單主塔」與金色水岸煙火收進同一個畫面。',
-        tip: '屬斜看火網，層次縱深感強，木棧道寬度有限需留意動線。'
       },
       {
         id: 'pub-4',
         street: { label: '環遊郡大橋・西側河口方向', url: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=CIABIhD0XrHzqxk2tDS9N1aNapI0&viewpoint=25.1602157%2C121.485031&fov=60&heading=283&pitch=3' },
         rank: 4,
-        tier: 'tier-a',
-        tierLabel: 'A 級推薦',
         name: '環遊郡大橋',
-        side: '淡水小坪頂',
         coords: [25.1602157, 121.485031],
-        elevation: '橋面海拔約 260 公尺',
-        windStatus: '高地上風・飄煙風險較低',
-        windBadge: 'emerald',
-        score: 86,
-        summary: '從橋西側往山谷望去，可遠眺淡水河口。距離模擬施放中心約 5 公里，肉眼看煙火較小，兩側山稜可能遮住部分低空煙火。',
-        tip: '想看清煙火細節，建議攜帶雙筒望遠鏡。拍攝建議使用長焦鏡頭搭配腳架，僅在允許停留且不妨礙行人的位置架設，勿進入車道。'
       },
       {
         id: 'pub-5',
         street: { label: '金色水岸廣場靠河側', url: 'https://www.google.com/maps/@25.1686005,121.4417901,7a,60y,241.96h,89.01t/data=!3m7!1e1!3m5!1sfaLvrhGQtPXxaDkS0gwAgw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0.986850717237985%26panoid%3DfaLvrhGQtPXxaDkS0gwAgw%26yaw%3D241.9614253517361!7i16384!8i8192' },
         rank: 5,
-        tier: 'tier-a',
-        tierLabel: 'A 級推薦',
         name: '淡水金色水岸廣場',
-        side: '淡水端（上風）',
         coords: [25.1686005, 121.4417901],
-        elevation: '河岸廣場',
-        windStatus: '上風・飄煙風險較低',
-        windBadge: 'emerald',
-        score: 91,
-        summary: '廣場靠河側視野開闊，前方是欄杆和河面，適合近距離看煙火與水面倒影。沿河施放範圍較寬，想看兩端需左右轉頭。',
-        tip: '從捷運淡水站步行可達。若現場設有舞台或帳篷，先確認開放範圍，再選前方沒有遮擋的位置。'
       },
       {
         id: 'pub-6',
         street: { label: '漁人碼頭木棧道', coords: [25.1820575, 121.4115945], heading: 143, pano: 'wnqEbUi2EBi0r3IpLkR2iQ' },
         rank: 6,
-        tier: 'tier-b',
-        tierLabel: 'B 級特色',
         name: '淡水漁人碼頭・木棧道',
-        side: '淡水端（側上風）',
         coords: [25.1822, 121.4117],
-        elevation: '約 4m（港灣木棧道）',
-        windStatus: '上風或側風・風險較低',
-        windBadge: 'sky',
-        score: 79,
-        summary: '腹地較寬廣，可遠眺淡江大橋單主塔當前景，呈現煙火從橋後綻放的立體感。',
-        tip: '因位在 2 公里軸線延伸線上，火網視覺會高度集中壓縮，不如金色水岸寬闊。'
       },
       {
         id: 'pub-7',
         street: { label: '硬漢嶺觀景台', coords: [25.1360374, 121.4267524], heading: 10, pano: '3QXoA8kTlD-xiCOz3zPQuA' },
         rank: 7,
-        tier: 'tier-b',
-        tierLabel: 'B 級特色',
         name: '觀音山硬漢嶺觀景台',
-        side: '八里／五股（超高海拔）',
         coords: [25.1362, 121.4268],
-        elevation: '約 616m（山頂俯瞰）',
-        windStatus: '高空俯視避開底層煙',
-        windBadge: 'sky',
-        score: 77,
-        summary: '雖在西南側但海拔高達 616 公尺，由上往下俯視可越過低空煙層，一次收納大台北夜景與 2 公里火網。',
-        tip: '需摸黑步行登山階梯並攜帶頭燈與防風保暖裝備，體力與安全門檻較高。'
       },
       {
         id: 'pub-8',
         street: { label: '米倉公園河濱自行車道', coords: [25.1538324, 121.4411506], heading: 359, pano: 'CIHM0ogKEICAgIC9jcHY0wE' },
         rank: 8,
-        tier: 'tier-b',
-        tierLabel: 'B 級特色',
         name: '八里米倉無限廣場',
-        side: '八里端（上游側風）',
         coords: [25.1538324, 121.4411506],
-        elevation: '約 4m（河濱廣場）',
-        windStatus: '側下風・中低風險',
-        windBadge: 'amber',
-        score: 74,
-        summary: '位處火網偏南上游側，東北季風主要將煙吹往左岸公園一帶，米倉相對受煙影響較輕，還能兼顧橋與煙火同框。',
-        tip: '視野斜看河道、遠近層次分明，人潮比渡船頭少許多。'
       },
       {
         id: 'pub-9',
         street: { label: '漫步廣場旁河岸木棧道', coords: [25.1635956, 121.4215643], heading: 28, pano: 'CIHM0ogKEICAgIC95Km8tgE' },
         rank: 9,
-        tier: 'tier-c',
-        tierLabel: 'C 級留意風向',
         name: '八里左岸漫步廣場',
-        side: '八里端（下風口）',
         coords: [25.1635956, 121.4215643],
-        elevation: '約 3m（河岸平地）',
-        windStatus: '下風處・高吃煙風險',
-        windBadge: 'rose',
-        score: 68,
-        summary: '純論幾何位置視野開闊、能拍河面倒影，但處於東北季風下風側，13 分 14 秒連放中後段容易被飄煙遮擋。',
-        tip: '出發前務必看當晚風向：若轉為東南風或無風可加分，若東北風強勁則不建議久待。'
       },
       {
         id: 'pub-10',
         street: { label: '八里左岸公園彩虹步道', coords: [25.161342, 121.430103], heading: 24, pano: 'CIHM0ogKEICAgIC9jeix4gE' },
         rank: 10,
-        tier: 'tier-c',
-        tierLabel: 'C 級吃煙雷區',
         name: '八里左岸公園／渡船頭河岸',
-        side: '八里端（正下風口）',
         coords: [25.161342, 121.430103],
-        elevation: '約 3m（河岸平地）',
-        windStatus: '正下風口・極高吃煙風險',
-        windBadge: 'rose',
-        score: 65,
-        summary: '隔河觀賞有機會拍到倒影，東北風可能把煙霧吹向此處。',
-        tip: '出發前確認風向，注意後段煙霧累積。'
       }
     ];
 
@@ -1850,7 +1788,99 @@ svg.leaflet-image-layer.leaflet-interactive path {
     let toastTimer = null;
 
     // 建立公眾實戰版標記
+    // 編號固定。依序為海拔、周邊坡角、估算長寬、可用比例、近景開闊係數、場地與提醒
+    const sites = [
+      [22,1.6,55,32,.55,.78,'園區草坡','草坡前方有樹冠，先找樹間空隙。園區開放時間及入場條件以管理單位公告為準。'],
+      [4,8.3,65,12,.5,.71,'碼頭草地','草地與河面間有倉庫和樹列，靠建物後方可能只見高空煙火。'],
+      [3,3.3,45,3,.2,.9,'狹長棧道','沿河斜看，兩端距離差大。只計步道旁可停留的寬處，保留通道。'],
+      [260,9.5,0,0,0,.68,'橋面','兩側山稜限制視野，肉眼看煙火偏小。建議雙筒望遠鏡，攝影可用長焦鏡頭。腳架僅限允許停留且不影響通行處，勿進車道。'],
+      [3,2.7,55,30,.45,.94,'廣場與草地','近端煙火較大，遠端沿河延伸。主場舞台、攤位與人群可能擋住低空視線。'],
+      [5,.8,85,6,.38,.82,'港邊木棧道','沿煙火線縱向遠望，前後煙火容易重疊，橋體與涼亭也可能遮擋。'],
+      [616,27.1,14,8,.40,.87,'山頂平台','俯看河口，煙火在夜景中偏小。霧、山稜會影響能見度，夜間登山須評估回程。'],
+      [4,4,40,7,.4,.86,'河濱綠地','斜看河道，近岸樹木可能遮擋。僅計岸側空地，不含自行車道。'],
+      [3,.8,30,4,.3,.85,'岸邊平台','沿岸樹叢可能擋住近水面。只計步道外側寬處，不含車道。'],
+      [3,1.4,80,16,.6,.96,'公園河岸草地','隔河正看，左右展開清楚。只計公園內草地，不含沙灘、潮間帶與車道。']
+    ];
+    const terrainLimits = [[13, 13, 13, 14, 14, 3, 3, 1, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20, 19, 4, 1, 2, 4], [54, 52, 50, 48, 46, 44, 42, 40, 38, 36, 34, 32, 30, 28, 26, 22, 19, 16, 15, 6, 2, 2, 1, 2, 1, 1, 1, 5, 9, 12, 12, 11, 11, 12, 12, 12, 13, 13, 14, 16, 32], [124, 121, 117, 114, 110, 107, 103, 100, 97, 93, 90, 86, 83, 79, 76, 72, 69, 66, 62, 59, 55, 52, 48, 45, 42, 38, 35, 32, 29, 26, 11, 3, 1, 2, 2, 2, 4, 5, 6, 9, 15], [0, 0, 0, 0, 0, 0, 0, 4, 12, 12, 10, 0, 0, 0, 0, 13, 11, 9, 5, 0, 0, 0, 0, 154, 153, 152, 151, 150, 149, 148, 147, 146, 145, 144, 142, 141, 140, 139, 138, 137, 136], [0, 0, 0, 1, 2, 3, 6, 15, 32, 36, 38, 42, 46, 34, 35, 36, 37, 38, 39, 41, 45, 47, 51, 54, 56, 58, 59, 61, 64, 66, 68, 71, 73, 75, 78, 80, 82, 85, 81, 83, 85], [305, 300, 295, 291, 286, 281, 277, 272, 267, 263, 258, 253, 248, 244, 239, 234, 230, 225, 220, 215, 211, 206, 201, 197, 192, 187, 183, 178, 173, 169, 164, 159, 155, 168, 163, 158, 152, 147, 142, 137, 132], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 2, 4, 2, 2, 2], [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 4, 2, 2, 2], [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 4, 2, 2, 2]];
+    const otherLimits = [[10, 9, 7, 6, 4, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 12, 3, 0, 0, 4], [53, 51, 48, 46, 44, 42, 40, 38, 36, 34, 31, 29, 27, 25, 22, 20, 18, 15, 12, 2, 1, 1, 1, 1, 1, 0, 0, 0, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9, 14, 18], [49, 47, 46, 44, 42, 40, 39, 37, 35, 33, 32, 31, 30, 30, 29, 29, 28, 28, 27, 27, 26, 26, 25, 26, 28, 30, 29, 26, 21, 16, 0, 0, 1, 1, 2, 2, 3, 4, 5, 8, 12], [0, 0, 0, 0, 0, 0, 0, 3, 7, 8, 5, 0, 0, 0, 0, 0, 8, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 1, 0, 1], [0, 0, 0, 0, 1, 2, 5, 6, 25, 33, 33, 33, 34, 25, 27, 29, 31, 33, 35, 37, 42, 43, 44, 46, 48, 50, 53, 55, 57, 60, 62, 64, 67, 69, 71, 74, 76, 78, 61, 62, 64], [81, 76, 72, 68, 64, 60, 56, 52, 48, 45, 41, 39, 38, 37, 36, 36, 35, 34, 33, 32, 32, 31, 30, 30, 34, 37, 41, 45, 48, 52, 56, 60, 64, 69, 73, 78, 75, 80, 85, 90, 94], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 2, 2, 2], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 3, 2, 1, 2], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 3, 2, 2, 2]];
+    const sightSamples = interpolatePoints(FW_LINE,41);
+    let burstHeight = 150;
+    const clamp01 = n=>Math.min(1,Math.max(0,n));
+    function assess(s){
+      const i=s.rank-1, [alt,slope,length,width,usable,clear,surface,note]=sites[i];
+      const area=Math.round(length*width*usable);
+      const span=calcHorizontalFov(s.coords), dist=map.distance(s.coords,FW_MID);
+      const angles=sightSamples.map(p=>toDeg(Math.atan2(burstHeight-alt-1.6,map.distance(s.coords,p))));
+      const visible=terrainLimits[i].filter(min=>burstHeight>min).length;
+      const high=otherLimits[i].filter(min=>burstHeight>min).length;
+      const coverage=visible/41;
+      const exposure=sightSamples.reduce((sum,p)=>sum+Math.max(0,Math.cos(toRad(calcBearing(p,s.coords)-225)))**4,0)/41;
+      const airflow=exposure>.52?'下風側':exposure>.09?'側下風':'側風或上風';
+      const wind=25-23*exposure, calm=16;
+      const panorama=30*coverage*clear*(span>90?90/span:1);
+      const scale=15*Math.min(1,span/45)+5*Math.min(1,1800/dist);
+      const comfort=10*clamp01(1-Math.max(0,...angles.map(Math.abs).map(x=>x-30))/60);
+      const space=10*Math.min(1,Math.sqrt(area/800));
+      const terrain=5*(1-Math.min(slope/30,1));
+      const base=panorama+scale+comfort+space+terrain;
+      const ne=Math.round(base+wind), still=Math.round(base+calm),score=windVisible?ne:still;
+      const full=span>90&&span<=95?'接近全景，兩端略寬':span>90?'需轉頭看兩端':visible<41?'可能局部遮擋':clear<.8?'近景遮擋待確認':span<18?'可同框，前後重疊':'有機會同框';
+      return {alt,slope,length,width,usable,area,surface,note,span,dist,angles,visible,high,ne,still,score,full,airflow,clear,exposure,
+        parts:[panorama,scale,comfort,space,terrain,wind,calm].map(v=>v.toFixed(1)),
+        tier:score>=85?'tier-s':score>=75?'tier-a':score>=65?'tier-b':'tier-c'};
+    }
+    function rankSites(){
+      PUBLIC_SPOTS.forEach(s=>{s.m=assess(s);s.tier=s.m.tier});
+      const order=[...PUBLIC_SPOTS].sort((a,b)=>b.m.score-a.m.score||a.rank-b.rank);
+      order.forEach((s,i)=>s.m.place=order.findIndex(o=>o.m.score===s.m.score)+1);
+      return order;
+    }
+    function pinText(s){return '#'+s.rank+' '+s.name+'｜東北風 '+s.m.ne+'・無風 '+s.m.still+'｜'+s.m.full}
+    function refreshScores(){
+      rankSites();
+      PUBLIC_SPOTS.forEach(s=>{
+        const pin=document.getElementById('pin-'+s.id);
+        if(pin)pin.className='rank-pin '+s.tier+(s.id===activeSpotId?' active-pin':'');
+        publicMarkerMap[s.id]?.setTooltipContent(pinText(s));
+      });
+      document.getElementById('wind-compass').style.visibility=windVisible?'visible':'hidden';
+      document.getElementById('wind-caption').textContent=windVisible?'東北風':'無風';
+      renderSidebar();
+      if (!document.getElementById('ranking-sidebar').classList.contains('collapsed-mobile') || window.innerWidth>=768) document.getElementById('sidebar-content').scrollTop=0;
+      if(activeSpotId&&currentMode==='public'){
+        const s=PUBLIC_SPOTS.find(x=>x.id===activeSpotId);
+        if(s)drawSightlineFov(s.coords,{'tier-s':'#f59e0b','tier-a':'#10b981','tier-b':'#38bdf8','tier-c':'#f43f5e'}[s.tier]);
+      }
+    }
+    function changeHeight(h){
+      burstHeight=Number(h);refreshScores();
+    }
+    function vertical(v){return (v<0?'俯':'仰')+Math.abs(v).toFixed(1)+'°'}
+    function metricCard(s){
+      const m=s.m;
+      const approx=n=>n>=100?Math.round(n/10)*10:Math.round(n);
+      const range=m.area?approx(m.area/2)+'–'+approx(m.area/1.5)+' 人':'不估人數';
+      return `<div class="twoscores">
+        <div class="${windVisible?'chosen':''}">東北風 <b>${m.ne}</b></div>
+        <div class="${windVisible?'':'chosen'}">無風 <b>${m.still}</b></div>
+      </div>
+      <div class="facts">
+        <div>水平張角 · 距中點<b>${m.span}° · ${(m.dist/1000).toFixed(2)} km</b></div>
+        <div>中點仰俯角<b>${vertical(m.angles[20])}</b></div>
+        <div>周邊坡度 · 海拔估值<b>約 ${Math.round(m.slope)}° · ${m.alt} m</b></div>
+        <div>估計淨面積 · 站位<b>${m.area?'約 '+approx(m.area)+' m² · ':''}${range}</b></div>
+      </div>
+      <div class="verdict">${m.full}　·　${windVisible?m.airflow:'煙霧可能滯留'}</div>
+      <div class="site-note">${m.note}${m.high-m.visible>8?" 地形取樣結果差異大，能否看全仍不確定。":""}</div>
+      <details class="breakdown" onclick="event.stopPropagation()"><summary>角度、面積與評分明細</summary>
+      全線角度　${vertical(Math.min(...m.angles))} 至 ${vertical(Math.max(...m.angles))}。地形試算通過 ${m.visible===m.high?m.visible:m.visible+"–"+m.high}／41 個位置（評分取較低值），未計樹木、建物與煙霧。<br>
+      ${m.area?m.surface+'約 '+m.length+' × '+m.width+' m，假設扣除通行、設施及障礙後保留 '+Math.round(m.usable*100)+'%。每人抓 1.5–2 m²，未核定安全容量。':'橋面屬通道，無可確認的聚集區。空間分保守計零。'}<br>
+      全景 ${m.parts[0]}（開闊係數 ${m.clear}） · 展幅距離 ${m.parts[1]} · 仰俯 ${m.parts[2]} · 空間 ${m.parts[3]} · 地勢 ${m.parts[4]}<br>
+      東北風加 ${m.parts[5]}／無風加 ${m.parts[6]}，總分取整。下風指數 ${m.exposure.toFixed(2)}。</details>`;
+    }
+
     function buildPublicMarkers() {
+      rankSites();
       PUBLIC_SPOTS.forEach((spot) => {
         const icon = L.divIcon({
           className: '',
@@ -1860,7 +1890,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         });
 
         const marker = L.marker(spot.coords, { icon, zIndexOffset: 1200 - spot.rank * 10 })
-          .bindTooltip(`#${spot.rank} ${spot.name}（${spot.windStatus}）`, {
+          .bindTooltip(pinText(spot), {
             direction: 'top',
             offset: [0, -16],
             className: 'spot-tooltip'
@@ -2009,19 +2039,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
       if (currentMode === 'public') {
         headerInfo.innerHTML = `
-          <div class="flex items-start gap-2">
-            <i class="fa-solid fa-shield-halved text-sky-400 mt-0.5 shrink-0"></i>
-            <span>排名依<b>東北季風假設</b>與地形評估，切換風向圖層只改變顯示。煙火線、位置及角度均為模擬，開放範圍依現場公告。街景優先選用公園及河岸步道的實景，拍攝位置可能與觀賞點略有差異。</span>
+          <div class="pickrow">
+            <button aria-pressed="${windVisible}" onclick="if(!windVisible)toggleWindLayer()">有風・東北風</button>
+            <button aria-pressed="${!windVisible}" onclick="if(windVisible)toggleWindLayer()">無風</button>
+            <select aria-label="假設煙火高度" onchange="changeHeight(this.value)">${[100,150,200,300].map(h=>`<option value="${h}" ${h===burstHeight?'selected':''}>高 ${h} m</option>`).join('')}</select>
           </div>
+          <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between"><span>試算排序 · 編號固定 · 站位非核定容量</span><button class="method-btn" onclick="document.getElementById('how').showModal()">試算說明</button></div>
         `;
-
-        let cardsHtml = PUBLIC_SPOTS.map((spot) => {
+        const ranked=rankSites();
+        let cardsHtml = ranked.map((spot) => {
           const isActive = activeSpotId === spot.id;
           const fovDeg = calcHorizontalFov(spot.coords);
           const distKm = (map.distance(spot.coords, FW_MID) / 1000).toFixed(1);
 
           return `
-            <div onclick="selectPublicSpot('${spot.id}')" class="cursor-pointer rounded-xl p-3 transition-all border ${
+            <div data-spot="${spot.id}" onclick="selectPublicSpot('${spot.id}')" class="cursor-pointer rounded-xl p-3 transition-all border ${
               isActive
                 ? 'bg-slate-800/95 border-sky-400/75 shadow-lg shadow-sky-950/60'
                 : 'bg-slate-900/70 hover:bg-slate-800/80 border-slate-700/60'
@@ -2031,31 +2063,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
                   <span class="rank-pin ${spot.tier} shrink-0" style="width:26px; height:26px; font-size:12px;">${spot.rank}</span>
                   <div class="min-w-0">
                     <div class="text-sm font-extrabold text-white truncate">${spot.name}</div>
-                    <div class="text-[11px] text-slate-400">${spot.side}・${spot.elevation}</div>
+                    <div class="text-[11px] text-slate-400">${spot.m.surface} · ${spot.m.dist>=3000?"遠眺":spot.m.dist<1000?"近距離":"中距離"}</div>
                   </div>
                 </div>
-                <div class="text-right shrink-0">
-                  <div class="text-base font-black text-amber-300 leading-none">${spot.score}</div>
-                  <div class="text-[9.5px] text-slate-400 mt-0.5">參考分</div>
-                </div>
+                <div style="color:#ffda85;font-weight:bold;font-size:13px;white-space:nowrap">第 ${spot.m.place} 名</div>
               </div>
-
-              <div class="flex flex-wrap items-center gap-1.5 mt-2 text-[10.5px]">
-                <span class="px-2 py-0.5 rounded-full font-bold border ${getWindBadgeClass(spot.windBadge)}">
-                  <i class="fa-solid fa-wind mr-1"></i>${spot.windStatus}
-                </span>
-                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-600/60 font-semibold">
-                  張角約 ${fovDeg}°
-                </span>
-                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">
-                  距中點 ${distKm} km
-                </span>
-              </div>
-
-              <p class="text-[11.5px] text-slate-300 mt-2 leading-relaxed">${spot.summary}</p>
-              <div class="mt-1.5 pt-1.5 border-t border-slate-700/50 text-[10.5px] text-sky-300/90 leading-relaxed">
-                <i class="fa-solid fa-lightbulb mr-1 text-amber-300"></i>${spot.tip}
-              </div>
+              ${metricCard(spot)}
               <p style="color:#a5e5ff;font-size:12px;margin:9px 0 0">街景取景地｜${spot.street.label}</p>
               <div class="spot-links" onclick="event.stopPropagation()">
                 <a href="${streetViewUrl(spot)}" target="_blank" rel="noopener noreferrer"
@@ -2086,10 +2099,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
         content.innerHTML = cardsHtml;
         if (activeSpotId) {
-          const index = PUBLIC_SPOTS.findIndex(item => item.id === activeSpotId);
+          const index = ranked.findIndex(item => item.id === activeSpotId);
           const card = content.children[index];
-          if (card) content.scrollTop = card.offsetTop - content.offsetTop;
-        }
+          if (card) content.scrollTop = card.offsetTop - 10;
+        } else content.scrollTop=0;
       } else {
         // 煙火宅視角版（僅於 AGENT_CONFIG.enableRealtorMode === true 時可進入）
         headerInfo.innerHTML = `
@@ -2277,6 +2290,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             btn.classList.add('text-slate-400', 'border-slate-600/50');
           }
         }
+        refreshScores();
       } catch (err) {
         console.error('toggleWindLayer error:', err);
       }
@@ -2343,6 +2357,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
       const url = new URL(location.href);
       url.searchParams.set('mode', currentMode);
+      url.searchParams.set('height',String(burstHeight));
       url.searchParams.set('wind', windVisible ? '1' : '0');
       if (activeSpotId) url.searchParams.set('spot', activeSpotId);
       else url.searchParams.delete('spot');
@@ -2371,7 +2386,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       const mode = params.get('mode') === 'realtor' && AGENT_CONFIG.enableRealtorMode
         ? 'realtor' : 'public';
       setMobileDrawerCollapsed(true);
+      const hs=Number(params.get('height'));
+      if([100,150,200,300].includes(hs))burstHeight=hs;
       switchMode(mode);
+      refreshScores();
       if (params.get('wind') === '0') toggleWindLayer();
       const spot = params.get('spot');
       if (mode === 'public') selectPublicSpot(spot);
