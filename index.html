@@ -1134,6 +1134,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
     }
 
+    .spot-links {display:flex;gap:8px;margin-top:10px}
+    .spot-links a, #mobile-street {
+      color:#a5e5ff;background:#10344d;border:1px solid #256384;
+      border-radius:8px;text-align:center;font-size:13px;font-weight:700;
+    }
+    .spot-links a {flex:1;padding:10px 3px}
+    .spot-links a + a {color:#d4deed;background:#18263b;border-color:#41536d}
+    #mobile-street {line-height:24px;padding:0 12px;margin:-3px 0}
+    .spot-links a:hover, #mobile-street:hover {background:#20587b}
+    .spot-links a:focus-visible, #mobile-street:focus-visible {outline:2px solid white}
     /* Toast 提示動畫 */
     #toast-msg {
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -1240,7 +1250,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="w-full flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-fire text-rose-400"></i>
-          <span class="font-bold text-sm text-white">2027 淡水跨年煙火實戰地圖</span>
+          <span id="drawer-title" class="font-bold text-sm text-white">2027 淡水跨年煙火實戰地圖</span>
+          <a hidden id="mobile-street" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"></a>
         </div>
         <span class="text-xs text-sky-300 flex items-center gap-1">
           <span id="drawer-label">展開</span>
@@ -1924,7 +1935,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
       return mapClass[color] || mapClass.sky;
     }
 
+    function streetViewUrl(spot) {
+      const params = new URLSearchParams({
+        api: '1',
+        map_action: 'pano',
+        viewpoint: spot.coords.join(','),
+        heading: calcBearing(spot.coords, FW_MID).toFixed(1),
+        pitch: '0'
+      });
+      return 'https://www.google.com/maps/@?' + params;
+    }
+
     function renderSidebar() {
+      const selected = PUBLIC_SPOTS.find(spot => spot.id === activeSpotId);
+      const shortcut = document.getElementById('mobile-street');
+      document.getElementById('drawer-title').hidden = Boolean(selected);
+      shortcut.hidden = !selected;
+      if (selected) {
+        shortcut.href = streetViewUrl(selected);
+        shortcut.textContent = '#' + selected.rank + '  Google 街景 ↗';
+        shortcut.setAttribute('aria-label', selected.name + '附近的 Google 街景');
+      } else {
+        shortcut.removeAttribute('href');
+      }
       const headerInfo = document.getElementById('mode-header-info');
       const content = document.getElementById('sidebar-content');
       if (!headerInfo || !content) return;
@@ -1933,7 +1966,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         headerInfo.innerHTML = `
           <div class="flex items-start gap-2">
             <i class="fa-solid fa-shield-halved text-sky-400 mt-0.5 shrink-0"></i>
-            <span>排名依<b>東北季風假設</b>與地形評估，切換風向圖層只改變顯示。煙火線、位置及角度均為模擬，開放範圍依現場公告。</span>
+            <span>排名依<b>東北季風假設</b>與地形評估，切換風向圖層只改變顯示。煙火線、位置及角度均為模擬，開放範圍依現場公告。街景會開啟附近可用影像，可能與觀賞點有落差。</span>
           </div>
         `;
 
@@ -1977,6 +2010,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <p class="text-[11.5px] text-slate-300 mt-2 leading-relaxed">${spot.summary}</p>
               <div class="mt-1.5 pt-1.5 border-t border-slate-700/50 text-[10.5px] text-sky-300/90 leading-relaxed">
                 <i class="fa-solid fa-lightbulb mr-1 text-amber-300"></i>${spot.tip}
+              </div>
+              <div class="spot-links" onclick="event.stopPropagation()">
+                <a href="${streetViewUrl(spot)}" target="_blank" rel="noopener noreferrer"
+                   aria-label="${spot.name}附近的 Google 街景">Google 街景 ↗</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(spot.coords.join(','))}"
+                   target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看${spot.name}">Google 地圖 ↗</a>
               </div>
             </div>
           `;
