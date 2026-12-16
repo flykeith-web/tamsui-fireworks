@@ -1248,7 +1248,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <dialog id="how"><form method="dialog" style="float:right"><button>關閉</button></form>
     <strong style="font-size:17px">怎麼算這 100 分？</strong>
-    <p>這是自訂觀賞比較，編號固定，清單依所選情境排序。同分並列。預設東北風，並非當晚預報。煙火沿用原圖約 2.23 公里的模擬線。高度選單代表假設的煙火中心離水面高度，不是官方施放資料。</p>
+    <p>這是自訂觀賞比較，地圖編號與清單名次依所選情境的分數由高到低排列。整數同分時，先比較未四捨五入的分數，仍相同則依原始順序。預設東北風，並非當晚預報。煙火沿用原圖約 2.23 公里的模擬線。高度選單代表假設的煙火中心離水面高度，不是官方施放資料。</p>
     <p><b>全景 30 分</b>　沿線等距取 41 點，視線通過比例 × 街景開闊係數 × 水平取景比例 × 30。水平取景以 90° 為比較框，超過時用 90 除以張角。只比較煙火中心，未加上花火外緣。開闊係數為街景主觀估計，考量樹列、建物、山稜等。</p>
     <p><b>展幅與距離 20 分</b>　水平張角達 45° 得 15 分，較小則等比例扣分。距中點 1.8 公里內得 5 分，更遠按距離反比。能同框不代表左右展幅大。</p>
     <p><b>仰俯 10 分</b>　以地面估算海拔加眼高 1.6 m，計算相對煙火的高差與水平距離之反正切。全線最大仰俯角在 30° 內得滿分，至 90° 線性遞減。</p>
@@ -1788,7 +1788,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     let toastTimer = null;
 
     // 建立公眾實戰版標記
-    // 編號固定。依序為海拔、周邊坡角、估算長寬、可用比例、近景開闊係數、場地與提醒
+    // 資料索引固定。依序為海拔、周邊坡角、估算長寬、可用比例、近景開闊係數、場地與提醒
     const sites = [
       [22,1.6,55,32,.55,.78,'園區草坡','草坡前方有樹冠，先找樹間空隙。園區開放時間及入場條件以管理單位公告為準。'],
       [4,8.3,65,12,.5,.71,'碼頭草地','草地與河面間有倉庫和樹列，靠建物後方可能只見高空煙火。'],
@@ -1825,21 +1825,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
       const base=panorama+scale+comfort+space+terrain;
       const ne=Math.round(base+wind), still=Math.round(base+calm),score=windVisible?ne:still;
       const full=span>90&&span<=95?'接近全景，兩端略寬':span>90?'需轉頭看兩端':visible<41?'可能局部遮擋':clear<.8?'近景遮擋待確認':span<18?'可同框，前後重疊':'有機會同框';
-      return {alt,slope,length,width,usable,area,surface,note,span,dist,angles,visible,high,ne,still,score,full,airflow,clear,exposure,
+      return {raw:base+(windVisible?wind:calm),alt,slope,length,width,usable,area,surface,note,span,dist,angles,visible,high,ne,still,score,full,airflow,clear,exposure,
         parts:[panorama,scale,comfort,space,terrain,wind,calm].map(v=>v.toFixed(1)),
         tier:score>=85?'tier-s':score>=75?'tier-a':score>=65?'tier-b':'tier-c'};
     }
     function rankSites(){
       PUBLIC_SPOTS.forEach(s=>{s.m=assess(s);s.tier=s.m.tier});
-      const order=[...PUBLIC_SPOTS].sort((a,b)=>b.m.score-a.m.score||a.rank-b.rank);
-      order.forEach((s,i)=>s.m.place=order.findIndex(o=>o.m.score===s.m.score)+1);
+      const order=[...PUBLIC_SPOTS].sort((a,b)=>b.m.raw-a.m.raw||a.rank-b.rank);
+      order.forEach((s,i)=>s.m.place=i+1);
       return order;
     }
-    function pinText(s){return '#'+s.rank+' '+s.name+'｜東北風 '+s.m.ne+'・無風 '+s.m.still+'｜'+s.m.full}
+    function pinText(s){return '#'+s.m.place+' '+s.name+'｜東北風 '+s.m.ne+'・無風 '+s.m.still+'｜'+s.m.full}
     function refreshScores(){
       rankSites();
       PUBLIC_SPOTS.forEach(s=>{
         const pin=document.getElementById('pin-'+s.id);
+        if(pin)pin.textContent=s.m.place;
+        publicMarkerMap[s.id]?.setZIndexOffset(1200-s.m.place*10);
         if(pin)pin.className='rank-pin '+s.tier+(s.id===activeSpotId?' active-pin':'');
         publicMarkerMap[s.id]?.setTooltipContent(pinText(s));
       });
@@ -1884,12 +1886,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       PUBLIC_SPOTS.forEach((spot) => {
         const icon = L.divIcon({
           className: '',
-          html: `<div id="pin-${spot.id}" class="rank-pin ${spot.tier}">${spot.rank}</div>`,
+          html: `<div id="pin-${spot.id}" class="rank-pin ${spot.tier}">${spot.m.place}</div>`,
           iconSize: [30, 30],
           iconAnchor: [15, 15]
         });
 
-        const marker = L.marker(spot.coords, { icon, zIndexOffset: 1200 - spot.rank * 10 })
+        const marker = L.marker(spot.coords, { icon, zIndexOffset: 1200 - spot.m.place * 10 })
           .bindTooltip(pinText(spot), {
             direction: 'top',
             offset: [0, -16],
@@ -2028,7 +2030,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       shortcut.hidden = !selected;
       if (selected) {
         shortcut.href = streetViewUrl(selected);
-        shortcut.textContent = '#' + selected.rank + '  Google 街景 ↗';
+        shortcut.textContent = '#' + selected.m.place + '  Google 街景 ↗';
         shortcut.setAttribute('aria-label', selected.street.label + ' Google 街景');
       } else {
         shortcut.removeAttribute('href');
@@ -2044,7 +2046,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <button aria-pressed="${!windVisible}" onclick="if(windVisible)toggleWindLayer()">無風</button>
             <select aria-label="假設煙火高度" onchange="changeHeight(this.value)">${[100,150,200,300].map(h=>`<option value="${h}" ${h===burstHeight?'selected':''}>高 ${h} m</option>`).join('')}</select>
           </div>
-          <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between"><span>試算排序 · 編號固定 · 站位非核定容量</span><button class="method-btn" onclick="document.getElementById('how').showModal()">試算說明</button></div>
+          <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between"><span>編號即排名 · 站位非核定容量</span><button class="method-btn" onclick="document.getElementById('how').showModal()">試算說明</button></div>
         `;
         const ranked=rankSites();
         let cardsHtml = ranked.map((spot) => {
@@ -2060,7 +2062,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             }">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="rank-pin ${spot.tier} shrink-0" style="width:26px; height:26px; font-size:12px;">${spot.rank}</span>
+                  <span class="rank-pin ${spot.tier} shrink-0" style="width:26px; height:26px; font-size:12px;">${spot.m.place}</span>
                   <div class="min-w-0">
                     <div class="text-sm font-extrabold text-white truncate">${spot.name}</div>
                     <div class="text-[11px] text-slate-400">${spot.m.surface} · ${spot.m.dist>=3000?"遠眺":spot.m.dist<1000?"近距離":"中距離"}</div>
