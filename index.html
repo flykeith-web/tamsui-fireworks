@@ -1689,7 +1689,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-5',
-        street: { label: '金色水岸河濱平台', coords: [25.1697235, 121.4397245], heading: 230, pano: 'CIHM0ogKEICAgICZgrSzygE' },
+        street: { label: '金色水岸河濱平台', url: 'https://www.google.com/maps/@25.1696926,121.4396551,8a,60y,255.4h,96.52t/data=!3m7!1e1!3m5!1sACOfuuz1zOnT2xyZS6JFNQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-6.516622497055835%26panoid%3DACOfuuz1zOnT2xyZS6JFNQ%26yaw%3D255.4018975703882!7i16384!8i8192' },
         rank: 5,
         tier: 'tier-a',
         tierLabel: 'A 級推薦',
@@ -1978,6 +1978,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
 
     function streetViewUrl(spot) {
+      if (spot.street.url) return spot.street.url;
       const params = new URLSearchParams({
         api: '1',
         map_action: 'pano',
