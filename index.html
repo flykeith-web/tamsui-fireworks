@@ -1625,6 +1625,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     const PUBLIC_SPOTS = [
       {
         id: 'pub-1',
+        street: { label: '滬尾藝文園區草地', coords: [25.1765402, 121.4292294], heading: 143, pano: 'CIHM0ogKEICAgICU6dbw4QE' },
         rank: 1,
         tier: 'tier-s',
         tierLabel: 'S 級首選',
@@ -1640,6 +1641,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-2',
+        street: { label: '海關碼頭河岸步道', coords: [25.1742057, 121.4325272], heading: 155, pano: 'CIABIhDEM3YZhcqAVnXcnmdXCBGa' },
         rank: 2,
         tier: 'tier-s',
         tierLabel: 'S 級首選',
@@ -1655,12 +1657,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-3',
+        street: { label: '油車口河岸木棧道', coords: [25.1759437, 121.4260211], heading: 120, pano: 'CIABIhD-x0ULNDOmwf550G1nLZ4k' },
         rank: 3,
         tier: 'tier-a',
         tierLabel: 'A 級推薦',
         name: '油車口木棧道河岸',
         side: '淡水端（上風）',
-        coords: [25.1771, 121.4238],
+        coords: [25.1759437, 121.4260211],
         elevation: '約 3m（河岸步道）',
         windStatus: '上風・飄煙風險較低',
         windBadge: 'emerald',
@@ -1670,21 +1673,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-4',
+        street: { label: '坪頂路彎道（樹木遮蔽）', coords: [25.1619337, 121.4719743], heading: 286, pano: 'jlBC-M54-PIbiQxEvEhXAg' },
         rank: 4,
         tier: 'tier-a',
         tierLabel: 'A 級推薦',
-        name: '小坪頂開闊高地路段',
+        name: '小坪頂高地周邊',
         side: '淡水山區（上風高地）',
         coords: [25.1618, 121.4720],
         elevation: '約 260~290m（高海拔）',
         windStatus: '高地上風・飄煙風險較低',
         windBadge: 'emerald',
         score: 86,
-        summary: '俯視整個淡水河灣、2 公里火網與淡江大橋單塔的上帝視角，較有機會避開低空煙霧。',
+        summary: '街景拍攝處有路樹遮擋，僅供辨認周邊環境，無法確認此處能看到煙火。',
         tip: '距離較遠，建議用中長焦鏡頭拍攝，務必挑選無路樹與建物遮蔽的合法路邊安全處。'
       },
       {
         id: 'pub-5',
+        street: { label: '金色水岸步行區', coords: [25.1702952, 121.4389497], heading: 287, pano: 'CIHM0ogKEICAgIDLvczC8wE' },
         rank: 5,
         tier: 'tier-a',
         tierLabel: 'A 級推薦',
@@ -1700,6 +1705,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-6',
+        street: { label: '漁人碼頭木棧道', coords: [25.1820575, 121.4115945], heading: 143, pano: 'wnqEbUi2EBi0r3IpLkR2iQ' },
         rank: 6,
         tier: 'tier-b',
         tierLabel: 'B 級特色',
@@ -1715,6 +1721,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-7',
+        street: { label: '硬漢嶺觀景台', coords: [25.1360374, 121.4267524], heading: 10, pano: '3QXoA8kTlD-xiCOz3zPQuA' },
         rank: 7,
         tier: 'tier-b',
         tierLabel: 'B 級特色',
@@ -1730,12 +1737,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-8',
+        street: { label: '米倉公園河濱自行車道', coords: [25.1538324, 121.4411506], heading: 359, pano: 'CIHM0ogKEICAgIC9jcHY0wE' },
         rank: 8,
         tier: 'tier-b',
         tierLabel: 'B 級特色',
         name: '八里米倉無限廣場',
         side: '八里端（上游側風）',
-        coords: [25.1518, 121.4418],
+        coords: [25.1538324, 121.4411506],
         elevation: '約 4m（河濱廣場）',
         windStatus: '側下風・中低風險',
         windBadge: 'amber',
@@ -1745,12 +1753,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-9',
+        street: { label: '漫步廣場旁河岸木棧道', coords: [25.1635956, 121.4215643], heading: 28, pano: 'CIHM0ogKEICAgIC95Km8tgE' },
         rank: 9,
         tier: 'tier-c',
         tierLabel: 'C 級留意風向',
         name: '八里左岸漫步廣場',
         side: '八里端（下風口）',
-        coords: [25.1656, 121.4232],
+        coords: [25.1635956, 121.4215643],
         elevation: '約 3m（河岸平地）',
         windStatus: '下風處・高吃煙風險',
         windBadge: 'rose',
@@ -1760,12 +1769,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
       },
       {
         id: 'pub-10',
+        street: { label: '八里左岸公園彩虹步道', coords: [25.161342, 121.430103], heading: 24, pano: 'CIHM0ogKEICAgIC9jeix4gE' },
         rank: 10,
         tier: 'tier-c',
         tierLabel: 'C 級吃煙雷區',
         name: '八里左岸公園／渡船頭河岸',
         side: '八里端（正下風口）',
-        coords: [25.1609, 121.4304],
+        coords: [25.161342, 121.430103],
         elevation: '約 3m（河岸平地）',
         windStatus: '正下風口・極高吃煙風險',
         windBadge: 'rose',
@@ -1971,8 +1981,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       const params = new URLSearchParams({
         api: '1',
         map_action: 'pano',
-        viewpoint: spot.coords.join(','),
-        heading: calcBearing(spot.coords, FW_MID).toFixed(1),
+        pano: spot.street.pano,
+        viewpoint: spot.street.coords.join(','),
+        fov: '100',
+        heading: spot.street.heading,
         pitch: '0'
       });
       return 'https://www.google.com/maps/@?' + params;
@@ -1986,7 +1998,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       if (selected) {
         shortcut.href = streetViewUrl(selected);
         shortcut.textContent = '#' + selected.rank + '  Google 街景 ↗';
-        shortcut.setAttribute('aria-label', selected.name + '附近的 Google 街景');
+        shortcut.setAttribute('aria-label', selected.street.label + ' Google 街景');
       } else {
         shortcut.removeAttribute('href');
       }
@@ -1998,7 +2010,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         headerInfo.innerHTML = `
           <div class="flex items-start gap-2">
             <i class="fa-solid fa-shield-halved text-sky-400 mt-0.5 shrink-0"></i>
-            <span>排名依<b>東北季風假設</b>與地形評估，切換風向圖層只改變顯示。煙火線、位置及角度均為模擬，開放範圍依現場公告。街景會開啟附近可用影像，可能與觀賞點有落差。</span>
+            <span>排名依<b>東北季風假設</b>與地形評估，切換風向圖層只改變顯示。煙火線、位置及角度均為模擬，開放範圍依現場公告。街景優先選用公園及河岸步道的實景，拍攝位置可能與觀賞點略有差異。</span>
           </div>
         `;
 
@@ -2043,9 +2055,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <div class="mt-1.5 pt-1.5 border-t border-slate-700/50 text-[10.5px] text-sky-300/90 leading-relaxed">
                 <i class="fa-solid fa-lightbulb mr-1 text-amber-300"></i>${spot.tip}
               </div>
+              <p style="color:#a5e5ff;font-size:12px;margin:9px 0 0">街景取景地｜${spot.street.label}</p>
               <div class="spot-links" onclick="event.stopPropagation()">
                 <a href="${streetViewUrl(spot)}" target="_blank" rel="noopener noreferrer"
-                   aria-label="${spot.name}附近的 Google 街景">Google 街景 ↗</a>
+                   aria-label="${spot.street.label} Google 街景">Google 街景 ↗</a>
                 <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(spot.coords.join(','))}"
                    target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看${spot.name}">Google 地圖 ↗</a>
               </div>
