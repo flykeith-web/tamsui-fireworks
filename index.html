@@ -1367,7 +1367,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <!-- 一頁兩版切換分頁列（公眾實戰版 vs 房仲專屬煙火宅版） -->
     <div id="mode-tabs-container" class="p-2.5 pb-2 border-b border-slate-700/60 bg-slate-900/50"><div class="viewpick">
 <button id="ranked-tab" onclick="switchMode('public')">觀賞排名 · 10</button>
-<button id="scout-tab" onclick="switchMode('scout')">待場勘 · 6</button></div>
+<button id="scout-tab" onclick="switchMode('scout')">待場勘 · 4</button></div>
       <div id="optional-tabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-700/70">
         <button id="tab-public" onclick="switchMode('public')" class="py-2 px-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-md">
           <i class="fa-solid fa-binoculars"></i>
@@ -2067,13 +2067,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       return 'https://www.google.com/maps/@?' + params;
     }
     const scoutLayer=L.layerGroup();
-    const roofNote='請先向管理單位確認頂樓是否允許停留觀賞，勿占用車道。';
     const scouts=[
       ['A','八里老榕碉堡觀景台',25.160134,121.433380,'留意榕樹樹冠是否遮住兩端，確認平台夜間開放情形。'],
       ['B','八里渡船頭河岸廣場',25.159553,121.434397,'從河岸開放空間看向對岸，避開候船區和上下船動線。'],
-      ['C','淡水文化機車立體停車場頂樓',25.17266,121.43874,'近距離視角較寬，留意前方屋頂。'+roofNote],
       ['D','八里石頭廣場',25.150283,121.443642,'往西北方看，確認河岸植栽是否遮住低空煙火。'],
-      ['E','紅樹林站轉乘停車場頂樓',25.154302,121.458791,'接近沿施放線觀看，煙火容易重疊。'+roofNote],
       ['F','八里龍形渡船頭觀景平台',25.134108,121.45186,'距離較遠，先確認河道轉折處的視線及平台開放情形。']
     ].map(([id,name,lat,lng,note])=>({id,name,coords:[lat,lng],note}));
     function buildScouts(){
