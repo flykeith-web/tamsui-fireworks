@@ -1257,6 +1257,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </head>
 <body class="relative select-none">
 
+<style>
+#scout-tab[aria-pressed=true]{background:#d8b4fe;color:#241436}
+.scout-card{border:1px solid #524369;background:#19172b;border-radius:14px;padding:12px;color:#e9d5ff;font-size:13px;line-height:1.6}
+.scout-card.chosen{border-color:#e9d5ff;background:#31224b}
+.scout-card button{display:block;width:100%;text-align:left;color:white;font-size:15px;font-weight:700}
+.scout-card p{color:#cbd5e1;margin:5px 0}
+.scout-card a{display:inline-block;padding:5px 0;color:#7dd3fc;font-weight:bold}
+.scout-marker{color:#fff;display:grid;place-items:center;font:bold 13px sans-serif;background:#7131ad;border:2px solid white;border-radius:50%;box-shadow:0 2px 5px #0009}
+.scout-marker.active-pin{background:#fef3c7;color:#54207d;border-color:#9333ea}
+</style>
   <dialog id="how"><form method="dialog" style="float:right"><button>關閉</button></form>
     <strong style="font-size:17px">面寬 2 公里，站多遠看？</strong>
     <p>以長岡「復興祈願花火 Phoenix」這類橫向展開的煙火為例，假設施放點沿直線排開，你正對中點。想看左右編排，我會選 <b>1.2–1.6 公里</b>，其中 1.4 公里約 71°，兼顧展幅與臨場感。</p>
@@ -1355,8 +1365,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     <!-- 一頁兩版切換分頁列（公眾實戰版 vs 房仲專屬煙火宅版） -->
-    <div id="mode-tabs-container" class="p-2.5 pb-2 border-b border-slate-700/60 bg-slate-900/50">
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-700/70">
+    <div id="mode-tabs-container" class="p-2.5 pb-2 border-b border-slate-700/60 bg-slate-900/50"><div class="viewpick">
+<button id="ranked-tab" onclick="switchMode('public')">觀賞排名 · 10</button>
+<button id="scout-tab" onclick="switchMode('scout')">待場勘 · 6</button></div>
+      <div id="optional-tabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-700/70">
         <button id="tab-public" onclick="switchMode('public')" class="py-2 px-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-md">
           <i class="fa-solid fa-binoculars"></i>
           <span>公眾實戰版</span>
@@ -2054,7 +2066,55 @@ svg.leaflet-image-layer.leaflet-interactive path {
       });
       return 'https://www.google.com/maps/@?' + params;
     }
-
+    const scoutLayer=L.layerGroup();
+    const roofNote='請先向管理單位確認頂樓是否允許停留觀賞，勿占用車道。';
+    const scouts=[
+      ['A','八里老榕碉堡觀景台',25.160134,121.433380,'留意榕樹樹冠是否遮住兩端，確認平台夜間開放情形。'],
+      ['B','八里渡船頭河岸廣場',25.159553,121.434397,'從河岸開放空間看向對岸，避開候船區和上下船動線。'],
+      ['C','淡水文化機車立體停車場頂樓',25.17266,121.43874,'近距離視角較寬，留意前方屋頂。'+roofNote],
+      ['D','八里石頭廣場',25.150283,121.443642,'往西北方看，確認河岸植栽是否遮住低空煙火。'],
+      ['E','紅樹林站轉乘停車場頂樓',25.154302,121.458791,'接近沿施放線觀看，煙火容易重疊。'+roofNote],
+      ['F','八里龍形渡船頭觀景平台',25.134108,121.45186,'距離較遠，先確認河道轉折處的視線及平台開放情形。']
+    ].map(([id,name,lat,lng,note])=>({id,name,coords:[lat,lng],note}));
+    function buildScouts(){
+      for(const s of scouts){
+        const anchor=s.id==='A'?[15,30]:s.id==='B'?[15,0]:[15,15];
+        const icon=L.divIcon({className:'scout-marker',html:s.id,iconSize:[30,30],iconAnchor:anchor});
+        s.marker=L.marker(s.coords,{icon,title:s.id+' · '+s.name,zIndexOffset:1250})
+          .bindTooltip(s.name+' · 待場勘',{direction:'top',offset:[0,-anchor[1]]})
+          .on('click',()=>selectScout(s.id)).addTo(scoutLayer);
+      }
+    }
+    function selectScout(id){
+      const s=scouts.find(x=>x.id===id);
+      if(!s)return;
+      activeSpotId=id;
+      drawSightlineFov(s.coords,'#d8b4fe');
+      renderSidebar();
+      setMobileDrawerCollapsed(true);
+      fitCurrentView();
+    }
+    function renderScouts(header,content,shortcut){
+      header.textContent='紫色字母為待場勘點，暫不評分。距離與水平張角依模擬施放線計算，未扣除遮蔽。跨年開放及管制請依現場公告。';
+      const ordered=scouts.slice().sort((a,b)=>Number(b.id===activeSpotId)-Number(a.id===activeSpotId));
+      content.innerHTML=ordered.map(s=>{
+        const selected=s.id===activeSpotId;
+        s.marker.getElement()?.classList.toggle('active-pin',selected);
+        const url='https://www.google.com/maps/search/?api=1&query='+s.coords.join(',');
+        if(selected){
+          document.getElementById('drawer-title').hidden=true;
+          shortcut.hidden=false;
+          shortcut.href=url;
+          shortcut.textContent=s.id+' · 地圖定位 ↗';
+          shortcut.setAttribute('aria-label',s.name+' Google 地圖');
+        }
+        return `<article class="scout-card ${selected?'chosen':''}">
+          <button onclick="selectScout('${s.id}')" aria-pressed="${selected}">${s.id}　${s.name}　⌖</button>
+          距中點 ${(map.distance(s.coords,FW_MID)/1000).toFixed(2)} km　水平 ${calcHorizontalFov(s.coords)}°　方位 ${Math.round(calcBearing(s.coords,FW_MID))%360}°
+          <p>${s.note}</p><a href="${url}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
+      }).join('');
+      content.scrollTop=0;
+    }
     function renderSidebar() {
       const selected = PUBLIC_SPOTS.find(spot => spot.id === activeSpotId);
       const shortcut = document.getElementById('mobile-street');
@@ -2070,7 +2130,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       const headerInfo = document.getElementById('mode-header-info');
       const content = document.getElementById('sidebar-content');
       if (!headerInfo || !content) return;
-
+      if(currentMode==='scout')return renderScouts(headerInfo,content,shortcut);
       if (currentMode === 'public') {
         headerInfo.innerHTML = `
           <div class="viewpick" role="group" aria-label="觀賞偏好">
@@ -2212,7 +2272,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
         const tabPublic = document.getElementById('tab-public');
         const tabRealtor = document.getElementById('tab-realtor');
-
+        document.getElementById('ranked-tab').setAttribute('aria-pressed',String(mode==='public'));
+        document.getElementById('scout-tab').setAttribute('aria-pressed',String(mode==='scout'));
+        document.getElementById('sidebar-content').scrollTop=0;
+        if(mode==='scout'){
+          map.removeLayer(publicMarkersLayer);
+          map.removeLayer(realtorMarkersLayer);
+          scoutLayer.addTo(map);
+          renderSidebar();
+          fitCurrentView();
+          return;
+        }
+        map.removeLayer(scoutLayer);
         if (mode === 'public') {
           if (map.hasLayer(realtorMarkersLayer)) map.removeLayer(realtorMarkersLayer);
           if (!map.hasLayer(publicMarkersLayer)) publicMarkersLayer.addTo(map);
@@ -2339,7 +2410,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
      */
     function fitCurrentView() {
       const mobile = window.innerWidth < 768;
-      const locations = currentMode === 'public' ? PUBLIC_SPOTS : REALTOR_ZONES;
+      const locations = currentMode==='scout'?scouts:currentMode === 'public' ? PUBLIC_SPOTS : REALTOR_ZONES;
       const selected = locations.find(item => item.id === activeSpotId);
       const points = selected ? [selected.coords] : locations.map(item => item.coords);
       if (!selected && currentMode === 'realtor') points.push(AGENT_CONFIG.storeCoords);
@@ -2423,7 +2494,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     function restoreView() {
       const params = new URLSearchParams(location.search);
       const mode = params.get('mode') === 'realtor' && AGENT_CONFIG.enableRealtorMode
-        ? 'realtor' : 'public';
+        ? 'realtor' : params.get('mode')==='scout'?'scout':'public';
       setMobileDrawerCollapsed(true);
       immersive=params.get('view')==='immersive';
       const hs=Number(params.get('height'));
@@ -2433,6 +2504,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       if (params.get('wind') === '0') toggleWindLayer();
       const spot = params.get('spot');
       if (mode === 'public') selectPublicSpot(spot);
+      else if(mode==='scout')selectScout(spot);
       else selectRealtorZone(spot);
     }
 
@@ -2469,7 +2541,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // =========================================================================
     try {
       // 依 AGENT_CONFIG.enableRealtorMode 決定是否顯示雙模式切換列
-      const tabsContainer = document.getElementById('mode-tabs-container');
+      const tabsContainer = document.getElementById('optional-tabs');
       if (tabsContainer && !AGENT_CONFIG.enableRealtorMode) {
         tabsContainer.classList.add('hidden');
       }
@@ -2477,6 +2549,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       initWindLayer();
       buildPublicMarkers();
       buildRealtorMarkers();
+      buildScouts();
       restoreView();
       map.on('resize', fitCurrentView);
     } catch (err) {
