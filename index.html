@@ -2,6 +2,62 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
+  <script>
+  (() => {
+    const live=location.hostname==='flykeith-web.github.io' && location.pathname.startsWith('/tamsui-fireworks/');
+    const id='G-ZMSWT5VJQB', key='tamsui-fireworks:analytics';
+    const privacy=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
+    let disabled=privacy;
+    try {disabled ||= localStorage.getItem(key)==='off'} catch {}
+    const allowed=live && !disabled;
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){window.dataLayer.push(arguments)}
+    if(allowed){
+      gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      gtag('js',new Date());
+      gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:'/tamsui-fireworks/',cookie_domain:'none'});
+      const script=document.createElement('script');
+      script.async=true;
+      script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+      document.head.appendChild(script);
+    }
+    window.mapEvent=(name,details={})=>{
+      if(allowed && !window['ga-disable-'+id]) gtag('event',name,details);
+    };
+    document.addEventListener('DOMContentLoaded',()=>{
+      const panel=document.getElementById('traffic');
+      if(!live)return;
+      panel.hidden=false;
+      const toggle=document.getElementById('traffic-control');
+      toggle.textContent=disabled?'統計已關閉':'統計說明';
+      toggle.onclick=()=>{
+        const info=document.getElementById('traffic-info');
+        info.showModal();
+      };
+      const choice=document.getElementById('traffic-choice');
+      choice.textContent=privacy?'已依瀏覽器設定停用':disabled?'開啟統計':'停用後續統計';
+      choice.disabled=privacy;
+      choice.onclick=()=>{
+        try{
+          localStorage.setItem(key,disabled?'on':'off');
+          window['ga-disable-'+id]=true;
+          location.reload();
+        }catch{choice.textContent='瀏覽器無法儲存偏好'}
+      };
+      if(!allowed)return;
+      const day=new Date(Date.now()+28800000).toISOString().slice(0,10);
+      for(const [field,path] of [['total','all'],['today',day]]){
+        const box=document.getElementById('traffic-'+field);
+        const badge=new Image();
+        badge.alt='瀏覽次數';
+        badge.referrerPolicy='no-referrer';
+        badge.onload=()=>box.replaceChildren(badge);
+        badge.onerror=()=>box.textContent='暫無資料';
+        badge.src='https://hits.sh/flykeith-web.github.io/tamsui-fireworks/'+path+'.svg?label=PV&color=0369a1&labelColor=172554';
+      }
+    });
+  })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 淡水跨年煙火實戰地圖｜地形 × 風向 雙情境評分｜永義海樂地店 張鈞凱</title>
 
@@ -1254,7 +1310,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     #how form{position:sticky;top:0;z-index:2}
     @media(max-height:480px){.viewpick button{padding:3px}.viewpick{margin-bottom:3px}#mode-header-info{padding-block:3px}}
   </style>
-</head>
+<style>
+#traffic:not([hidden]){display:flex;align-items:center;gap:6px;font-size:12px;color:#dbeafe;padding:0 2px 5px;white-space:nowrap}
+#traffic img{height:18px;width:auto;max-width:76px}
+#traffic-control{margin-left:auto;color:#7dd3fc;text-decoration:underline}
+#traffic-info{margin:auto;width:min(92vw,420px);padding:20px;background:#102039;color:#e2e8f0;border-radius:16px;font-size:14px;line-height:1.7}
+#traffic-info::backdrop{background:#020617aa}
+#traffic-info button{background:#264875;padding:7px 12px;border-radius:9px;margin-top:12px}
+#traffic-info a{color:#7dd3fc}
+</style></head>
 <body class="relative select-none">
 
 <style>
@@ -1267,6 +1331,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .scout-marker{color:#fff;display:grid;place-items:center;font:bold 13px sans-serif;background:#7131ad;border:2px solid white;border-radius:50%;box-shadow:0 2px 5px #0009}
 .scout-marker.active-pin{background:#fef3c7;color:#54207d;border-color:#9333ea}
 </style>
+  <dialog id="traffic-info" aria-label="統計說明">
+    <strong>網站流量統計</strong>
+    <p>Hits.sh 顯示啟用統計後的累積與今日瀏覽次數（台灣時間）。重新整理可能重複計次，快取、阻擋及自動流量也會影響數字。</p>
+    <p>本頁使用 Google Analytics 4 與 Cookie 分析來源、使用情形及地圖互動。載入統計服務時，服務商會收到網路請求。可在此停用本瀏覽器後續統計，變更後會重新載入。</p>
+    <a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener noreferrer">Google 隱私權政策 ↗</a>
+    <form method="dialog"><button>關閉</button> <button type="button" id="traffic-choice"></button></form>
+  </dialog>
   <dialog id="how"><form method="dialog" style="float:right"><button>關閉</button></form>
     <strong style="font-size:17px">面寬 2 公里，站多遠看？</strong>
     <p>以長岡「復興祈願花火 Phoenix」這類橫向展開的煙火為例，假設施放點沿直線排開，你正對中點。想看左右編排，我會選 <b>1.2–1.6 公里</b>，其中 1.4 公里約 71°，兼顧展幅與臨場感。</p>
@@ -1365,7 +1436,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     <!-- 一頁兩版切換分頁列（公眾實戰版 vs 房仲專屬煙火宅版） -->
-    <div id="mode-tabs-container" class="p-2.5 pb-2 border-b border-slate-700/60 bg-slate-900/50"><div class="viewpick">
+    <div id="mode-tabs-container" class="p-2.5 pb-2 border-b border-slate-700/60 bg-slate-900/50">
+      <div id="traffic" hidden>累積 <span id="traffic-total">—</span>今日 <span id="traffic-today">—</span><button id="traffic-control">統計說明</button></div><div class="viewpick">
 <button id="ranked-tab" onclick="switchMode('public')">觀賞排名 · 10</button>
 <button id="scout-tab" onclick="switchMode('scout')">待場勘 · 4</button></div>
       <div id="optional-tabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-700/70">
@@ -1843,6 +1915,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.getElementById('angle-rule').innerHTML=wideScale.map(([end,points],i)=>
       `<span>${i?wideScale[i-1][0]+1:0}–${end}° <b>${points}</b></span>`).join('');
     function setViewStyle(value){
+      mapEvent(value?'view_immersive':'view_panorama');
       immersive=value;
       refreshScores();
     }
@@ -1899,6 +1972,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
     }
     function changeHeight(h){
+      mapEvent('change_height',{height_m:Number(h)});
       burstHeight=Number(h);refreshScores();
     }
     function vertical(v){return (v<0?'俯':'仰')+Math.abs(v).toFixed(1)+'°'}
@@ -2085,6 +2159,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     function selectScout(id){
       const s=scouts.find(x=>x.id===id);
       if(!s)return;
+      if(trackingReady)mapEvent('select_content',{content_type:'scout',item_id:s.name,spot_name:s.name});
       activeSpotId=id;
       drawSightlineFov(s.coords,'#d8b4fe');
       renderSidebar();
@@ -2108,7 +2183,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         return `<article class="scout-card ${selected?'chosen':''}">
           <button onclick="selectScout('${s.id}')" aria-pressed="${selected}">${s.id}　${s.name}　⌖</button>
           距中點 ${(map.distance(s.coords,FW_MID)/1000).toFixed(2)} km　水平 ${calcHorizontalFov(s.coords)}°　方位 ${Math.round(calcBearing(s.coords,FW_MID))%360}°
-          <p>${s.note}</p><a href="${url}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
+          <p>${s.note}</p><a data-scout="${s.id}" href="${url}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
       }).join('');
       content.scrollTop=0;
     }
@@ -2316,6 +2391,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
         // 移除舊 active 樣式
         document.querySelectorAll('.rank-pin.active-pin').forEach((el) => el.classList.remove('active-pin'));
+        if(trackingReady)mapEvent('select_content',{content_type:'ranked',item_id:spot.name,spot_name:spot.name});
         activeSpotId = spotId;
 
         const pinEl = document.getElementById(`pin-${spotId}`);
@@ -2381,6 +2457,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     function toggleWindLayer() {
       try {
         windVisible = !windVisible;
+        if(trackingReady)mapEvent(windVisible?'wind_ne':'wind_calm');
         const btn = document.getElementById('btn-toggle-wind');
         btn.setAttribute('aria-pressed', String(windVisible));
         if (windVisible) {
@@ -2457,6 +2534,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
      * 一鍵複製分享網址（相容 iFrame 環境）
      */
     async function copyShareUrl() {
+      mapEvent('share_click');
       if (!['https:', 'http:'].includes(location.protocol)) {
         showToast('本機檔案請直接分享 HTML，公開網址需先將檔案上網。');
         return;
@@ -2485,9 +2563,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
           field.remove();
         }
       }
+      mapEvent('share',{method:'clipboard',content_type:currentMode,item_id:activeSpotId||'overview'});
       showToast('已複製地圖連結與目前選擇');
     }
 
+    let trackingReady=false;
+    document.addEventListener('click',event=>{
+      const link=event.target.closest('.spot-links a,.scout-card a,#mobile-street');
+      if(!link)return;
+      const point=[...PUBLIC_SPOTS,...scouts].find(x=>x.id===link.closest('[data-spot]')?.dataset.spot || x.id===link.dataset.scout);
+      const site=point||[...PUBLIC_SPOTS,...scouts].find(x=>x.id===activeSpotId);
+      mapEvent((link.getAttribute('aria-label')||'').includes('街景')?'street_view_click':'google_maps_click',{spot_name:site?.name});
+    },true);
     function restoreView() {
       const params = new URLSearchParams(location.search);
       const mode = params.get('mode') === 'realtor' && AGENT_CONFIG.enableRealtorMode
@@ -2548,6 +2635,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       buildRealtorMarkers();
       buildScouts();
       restoreView();
+      trackingReady=true;
       map.on('resize', fitCurrentView);
     } catch (err) {
       console.error('Init error:', err);
