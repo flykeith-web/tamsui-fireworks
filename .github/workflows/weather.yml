@@ -1,0 +1,95 @@
+name: Tamsui weather snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/weather.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: "7,17,27,37,47,57 * 28-31 12 *"
+permissions:
+  contents: write
+concurrency:
+  group: tamsui-weather
+  cancel-in-progress: false
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check event window
+        id: window
+        run: |
+          if [[ "$(date -u +%s)" -lt 1798725600 ]]; then echo 'open=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
+      - name: Refresh data
+        if: steps.window.outputs.open == 'true'
+        env:
+          CWA_KEY: ${{ secrets.CWA_KEY }}
+        run: |
+          cat > "$RUNNER_TEMP/update.py" <<'PYWEATHER'
+          """Collect public weather for the fixed Tamsui waterfront. Never store credentials."""
+          from urllib.request import Request,urlopen
+          from pathlib import Path
+          from datetime import datetime,timezone
+          import os,json,math
+          from urllib.parse import urlencode
+          from urllib.error import HTTPError
+          def request(url,headers=None):
+              req=Request(url,headers={'User-Agent':'TamsuiFireworks/1.1 https://github.com/flykeith-web/tamsui-fireworks',**(headers or {})})
+              with urlopen(req,timeout=20) as r:return json.load(r)
+          def number(v,lo,hi):
+              try:
+                  n=float(v)
+                  if lo<=n<=hi and math.isfinite(n):return n
+              except (TypeError,ValueError):pass
+          def station(data):
+              t=next(s for s in data['records']['Station'] if str(s['StationId'] if 'StationId' in s else s.get('StationID'))=='466900')
+              w=t['WeatherElement']
+              stamp=datetime.fromisoformat(t['ObsTime']['DateTime'])
+              if not stamp.tzinfo:raise ValueError()
+              return dict(time=stamp.isoformat(),speed=number(w.get('WindSpeed'),0,100),direction=number(w.get('WindDirection'),0,360),temp=number(w.get('AirTemperature'),-40,60),gust=number(w.get('GustInfo',{}).get('PeakGustSpeed'),0,120),total=number(w.get('Now',{}).get('Precipitation'),0,5000))
+          def run():
+              path=Path('weather.json')
+              data=json.loads(path.read_text()) if path.exists() else {}
+              success=False
+              key=os.getenv('CWA_KEY','').strip()
+              if key:
+                  try:
+                      url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0003-001?'+urlencode(dict(StationId='466900',format='JSON',Authorization=key))
+                      obs=station(request(url))
+                      data['obs']=obs
+                      print('CWA station 466900 returned a record at', obs['time'])
+                      success=True
+                  except HTTPError as e:print('::warning::CWA HTTP status', e.code)
+                  except (ValueError,KeyError,StopIteration,TypeError):print('::warning::CWA did not return the expected station data')
+                  except Exception:print('::warning::CWA request failed')
+              else:print('::warning::CWA_KEY not available')
+              now=datetime.now(timezone.utc)
+              if now.timestamp()-data.get('last',0)>=3600:
+                  try:
+                      f=request('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=25.1655&lon=121.4306')['properties']
+                      if f['timeseries']:
+                          data['forecast']=f
+                          data['last']=now.timestamp()
+                  except Exception:print('::warning::MET Norway forecast unavailable.')
+              if not data:raise RuntimeError('No weather response')
+              path.write_text(json.dumps(data,separators=(',',':')))
+              if not success and os.getenv("GITHUB_EVENT_NAME")!="schedule":
+                  raise SystemExit("No new CWA station reading. Check preceding warning.")
+          if __name__=='__main__':run()
+          PYWEATHER
+          if git ls-remote --exit-code origin refs/heads/weather-data; then
+            git fetch --depth=1 origin refs/heads/weather-data
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan weather-data
+          fi
+          python3 "$RUNNER_TEMP/update.py"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add weather.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh Tamsui weather'
+            git push origin HEAD:refs/heads/weather-data
+          fi
