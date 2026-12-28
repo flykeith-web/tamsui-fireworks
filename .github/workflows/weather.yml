@@ -45,7 +45,7 @@ jobs:
               return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
           def wind(x):
               v,d=x.get('speed'),x.get('direction')
-              return valid(v) and 0<=v<=100 and (v<.5 or valid(d) and 0<=d<=360)
+              return valid(v) and 0<=v<=100 and (v<.5 or valid(d) and 0<d<=360)
           def field(obj,path,lo,hi):
               for k in path.split('.'):
                   if not isinstance(obj,dict) or k not in obj:return None,'absent'
@@ -62,10 +62,10 @@ jobs:
               if n in (-99,-98) or (path=='WindDirection' and n==990):return None,str(int(n))
               if not lo<=n<=hi:return None,'range'
               return n,'wrapped' if wrapped else 'ok'
-          def parse(raw,feed,diag):
+          def parse(raw,feed,diag,sid):
               stations=raw['records']['Station']
               if isinstance(stations,dict):stations=[stations]
-              rows=[s for s in stations if str(s.get('StationId',s.get('StationID')))=='466900']
+              rows=[s for s in stations if str(s.get('StationId',s.get('StationID')))==sid]
               if not rows:diag['state']='no_station';return
               s=max(rows,key=lambda r:r['ObsTime']['DateTime'])
               dt=datetime.fromisoformat(s['ObsTime']['DateTime'])
@@ -82,27 +82,81 @@ jobs:
           def run():
               path=Path('weather.json')
               data=json.loads(path.read_text()) if path.exists() else {}
-              old=data.get('obs') or {}
-              candidates=[(old,'cached')] if wind(old) and -300<=age(old)<86400 else []
+              names={'466900':'淡水','C0AJ30':'淡水觀海','C0AD10':'八里'}
               key=os.getenv('CWA_KEY','').strip()
               checks=[]
+              live={}
               for feed in ['O-A0003-001','O-A0001-001']:
-                  d={'feed':feed}
-                  checks.append(d)
-                  if not key:d['state']='missing_secret';break
                   try:
-                      url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+feed+'?'+urlencode(dict(StationId='466900',format='JSON',Authorization=key))
-                      x=parse(request(url),feed,d)
-                      if x:candidates.append((x,'10min' if feed=='O-A0003-001' else 'hourly'))
-                      if d['state']=='valid':break
-                  except HTTPError as e:d['state']='http_'+str(e.code)
-                  except (ValueError,KeyError,TypeError,AttributeError):d['state']='schema'
-                  except Exception:d['state']='network'
-              x,status=min(candidates,key=lambda pair:(age(pair[0]),pair[1]=='cached'),default=(None,'unavailable'))
-              if x and age(x)>=2700:status='expired'
-              data.update(obs=x,status=status,checks=checks,checked=now.isoformat())
-              print('466900',status,json.dumps(checks))
-              if status!='10min':print('::warning::Primary observation unavailable or older than saved wind.')
+                      if not key:
+                          checks.append(dict(feed=feed,state='missing_secret'))
+                          break
+                      url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+feed+'?'+urlencode(dict(format='JSON',Authorization=key))
+                      raw=request(url)
+                  except HTTPError as e:
+                      checks.append(dict(feed=feed,state='http_'+str(e.code)))
+                      continue
+                  except Exception:
+                      checks.append(dict(feed=feed,state='network_or_json'))
+                      continue
+                  for sid,name in names.items():
+                      d=dict(feed=feed,station=sid)
+                      checks.append(d)
+                      try:x=parse(raw,feed,d,sid)
+                      except Exception:d['state']='schema';continue
+                      if x and d['state']=='valid' and (sid not in live or age(x)<age(live[sid])):
+                          live[sid]=dict(x,station=sid,name=name,cached=False)
+              stations=live.copy()
+              prior=data.get('stations',{})
+              if not prior and data.get('obs'):prior={'466900':data['obs']}
+              for sid,old in prior.items():
+                  if sid in names and old.get('station',sid)==sid and wind(old) and -300<=age(old)<2700 and (sid not in stations or age(old)<age(stations[sid])):
+                      stations[sid]=dict(old,station=sid,name=names[sid],cached=True)
+              def best(rows):
+                  return min(rows.values(),key=lambda x:(age(x),x['cached'],list(names).index(x['station'])),default=None)
+              pick=best(stations)
+              conflict=False
+              for a in stations.values():
+                  for b in stations.values():
+                      if abs(age(a)-age(b))<=900 and min(a['speed'],b['speed'])>=.5 and abs((a['direction']-b['direction']+180)%360-180)>=60:
+                          conflict=True
+              state='disagree' if conflict else 'unavailable' if not pick else 'cached' if pick['cached'] else 'valid'
+              if conflict:pick=None
+              # Older clients hard-code station 466900. Never put another station there.
+              x=stations.get('466900') if not conflict else None
+              status='unavailable' if not x else 'cached' if x['cached'] else '10min' if x['feed']=='O-A0003-001' else 'hourly'
+              hist=data.get('history',[])
+              hist.append(dict(checked=now.isoformat(),state=state,live={sid:r['time'] for sid,r in live.items()},selected=pick and pick['station']))
+              data.update(obs=x,status=status,checks=checks,checked=now.isoformat(),stations=stations,selected=pick,trial=state,history=hist[-144:])
+              print('Wind trial:',state,json.dumps(checks))
+              if not live:print('::warning::No recent live wind returned. Do not enable weather.')
+              if conflict:print('::warning::Directions disagree. No automatic selection.')
+              # Rain probability is independent of observed wind. Only keep event intervals.
+              target=datetime.fromisoformat('2026-12-31T20:27:00+08:00')
+              if key and now.timestamp()-data.get('rainChecked',0)>=3600:
+                  probs={}
+                  results={}
+                  for fid,h in [('F-D0047-069',3),('F-D0047-071',12)]:
+                      try:
+                          url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+fid+'?'+urlencode(dict(format='JSON',Authorization=key,LocationName='淡水區,八里區'))
+                          groups=request(url)['records']['Locations']
+                          results[fid]='no_event_value'
+                          for g in groups:
+                              for loc in g['Location']:
+                                  name=loc['LocationName']
+                                  if name not in ('淡水區','八里區') or name in probs:continue
+                                  for e in loc['WeatherElement']:
+                                      if '降雨機率' not in e['ElementName']:continue
+                                      for t in e['Time']:
+                                          start,end=[datetime.fromisoformat(t[k]) for k in ('StartTime','EndTime')]
+                                          if not start<=target<end or (end-start).total_seconds()!=h*3600:continue
+                                          v,_=field(t['ElementValue'][0],'ProbabilityOfPrecipitation',0,100)
+                                          if v is not None:
+                                              probs[name]=dict(feed=fid,start=start.isoformat(),end=end.isoformat(),percent=v)
+                                              results[fid]='event_value'
+                          if len(probs)==2:break
+                      except Exception:results[fid]='request_or_format_error'
+                  data.update(eventRain=probs,rainChecked=now.timestamp(),rainChecks=results)
               if now.timestamp()-data.get('last',0)>=3600:
                   try:
                       f=request('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=25.1655&lon=121.4306')['properties']
@@ -111,7 +165,7 @@ jobs:
               output=json.dumps(data,separators=(',',':'),allow_nan=False)
               if key and key in output:raise SystemExit('Unsafe payload')
               path.write_text(output)
-              with open(os.environ['GITHUB_OUTPUT'],'a') as fh:print('status='+status,file=fh)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as fh:print('status='+state,file=fh)
           if __name__=='__main__':
               now=datetime.now(timezone.utc)
               run()
@@ -131,8 +185,8 @@ jobs:
             git push origin HEAD:refs/heads/weather-data
           fi
 
-      - name: Verify usable wind after saving diagnostics
-        if: steps.refresh.outputs.status == 'unavailable' || steps.refresh.outputs.status == 'expired'
-        run: |
-          echo "::error::No usable Tamsui wind. See checks in weather.json."
-          exit 1
+      - name: Record trial outcome
+        if: steps.window.outputs.open == 'true'
+        env:
+          RESULT: ${{ steps.refresh.outputs.status }}
+        run: echo "Wind trial — $RESULT (no website changes)" >> "$GITHUB_STEP_SUMMARY"
