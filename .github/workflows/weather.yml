@@ -41,6 +41,9 @@ jobs:
           def age(x):
               try:return now.timestamp()-datetime.fromisoformat(x['time']).timestamp()
               except Exception:return math.inf
+          def fresh(x):
+              limit={'O-A0003-001':1800,'O-A0001-001':4500}.get(x.get('feed'))
+              return limit is not None and -300<=age(x)<limit
           def valid(x):
               return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
           def wind(x):
@@ -77,7 +80,7 @@ jobs:
               for name,k,lo,hi in [('speed','WindSpeed',0,100),('direction','WindDirection',0,360),('temp','AirTemperature',-40,60),('gust','GustInfo.PeakGustSpeed',0,120),('total','Now.Precipitation',0,5000)]:
                   if name=='total' and isinstance(w,dict) and 'Now' not in w:k='Precipitation'
                   x[name],diag['fields'][name]=field(w,k,lo,hi)
-              diag['state']='missing_wind' if not wind(x) else 'expired' if not -300<=age(x)<2700 else 'valid'
+              diag['state']='missing_wind' if not wind(x) else 'expired' if not fresh(x) else 'valid'
               if wind(x) and age(x)>=-300:return x
           def run():
               path=Path('weather.json')
@@ -110,7 +113,7 @@ jobs:
               prior=data.get('stations',{})
               if not prior and data.get('obs'):prior={'466900':data['obs']}
               for sid,old in prior.items():
-                  if sid in names and old.get('station',sid)==sid and wind(old) and -300<=age(old)<2700 and (sid not in stations or age(old)<age(stations[sid])):
+                  if sid in names and old.get('station',sid)==sid and wind(old) and fresh(old) and (sid not in stations or age(old)<age(stations[sid])):
                       stations[sid]=dict(old,station=sid,name=names[sid],cached=True)
               def best(rows):
                   return min(rows.values(),key=lambda x:(age(x),x['cached'],list(names).index(x['station'])),default=None)
@@ -133,7 +136,7 @@ jobs:
               if conflict:print('::warning::Directions disagree. No automatic selection.')
               # Rain probability is independent of observed wind. Only keep event intervals.
               target=datetime.fromisoformat('2026-12-31T20:27:00+08:00')
-              if key and now.timestamp()-data.get('rainChecked',0)>=3600:
+              if key and int(now.timestamp()//3600)>int(data.get('rainChecked',0)//3600):
                   probs={}
                   results={}
                   for fid,h in [('F-D0047-069',3),('F-D0047-071',12)]:
