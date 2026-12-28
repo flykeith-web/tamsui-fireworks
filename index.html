@@ -59,7 +59,7 @@
   })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>淡水跨年煙火 2027｜九船觀賞地圖 V6</title>  <!--
+<title>淡水跨年煙火 2027｜九船觀賞地圖 V7</title>  <!--
 BSD 2-Clause License
 
 Copyright (c) 2010-2023, Volodymyr Agafonkin
@@ -1071,8 +1071,49 @@ summary{cursor:pointer;color:var(--ice);padding:10px 0}@media(max-width:760px) a
 #fleetBar b{padding-right:8px;border-right:1px solid #405471}
 @media(max-width:540px){#fleetBar{gap:8px}#zone{flex:1.38}}
 @media(max-width:360px){#fleetBar{gap:5px}}
+#modes button{white-space:nowrap}
+#bar #modes button:first-child.on{background:#76f2bd;color:#0b2531}
+#bar #modes button:nth-child(2).on{background:#87d6ff;color:#0b2531}
+#bar #modes button:nth-child(3).on{background:#c8a1ff;color:#161d34}
+.qbox,.overlap,.cnt{padding:12px;border:1px solid #354965;border-radius:14px;background:#14253d;margin:10px 0}
+.qbox{background:linear-gradient(125deg,#1c3150,#121f36)}
+.qbox .row,.overlap .row,.cnt .row{justify-content:space-between;gap:3px}
+.qbox small,.overlap small,.cnt small{font-size:12px;line-height:1.6}
+.qbox .row small,.cnt .row small{margin:0;font-size:11px}
+.qs,.cnts,.ovstat{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;margin:9px 0 6px;align-items:center}
+.qs button{line-height:1.55;background:#09172c80;border:1px solid #40506a;padding:6px 0;font-size:12px;color:var(--qc);border-radius:9px}
+.qs button[aria-pressed=true]{border-color:var(--qc);background:#ffffff09;box-shadow:inset 0 -2px var(--qc)}
+.qs button strong{font-size:19px;letter-spacing:-1px}
+.overlap strong{font-size:13px;color:#ffda96}
+.ovstat{display:flex;justify-content:space-between;font-size:12px;color:#d2dfee;gap:3px}
+.ovstat b{font-size:17px}
+.separate,.ovstat span:first-child b{color:#75f5c4}
+.tangled,.ovstat span:not(:first-child) b{color:#ffad79}
+.sky{width:100%;display:block;background:linear-gradient(#071122,#102443);border-radius:10px;margin:6px auto}
+.ovdots{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center}
+.ovdots span{border-radius:6px;background:#183e41;color:#82f6d3;padding:2px 0;font-size:13px;font-weight:700}
+.ovdots span.hit{color:#ffbe90;background:#51302e}
+.ovline{display:grid;grid-template-columns:34px 1fr 1.3fr;gap:3px;font-size:12px;padding:6px 0;border-top:1px solid var(--line);color:#c9daf3}
+.overlap summary{font-size:13px;color:#ffda96;padding:6px 0}
+.cnt{padding:8px 0 0;border:0;border-top:1px solid #425571;background:none;border-radius:0;margin-bottom:0}
+.cnts{font-size:12px}
+.cnts>div+div{border-left:1px solid #415574}
+.cnts b{display:block;font-size:15px}
+.ovrank{font-size:12px;color:#ffb484;margin-top:3px}
+.eyetip{margin:6px 0 8px;font-size:12px;color:#cbdded;line-height:1.6}
+@media(max-width:1120px){#modes svg{display:none}#modes button{padding:6px 7px}#bar{gap:6px}#filters{gap:4px}#filters select{max-width:118px}}
+@media(max-width:920px){#modes button{padding:5px 4px;font-size:12px}#modes{gap:4px}#filters select{max-width:98px;font-size:12px}}
+@media(max-width:760px){#modes .longmode{display:none}#modes button{font-size:13px;padding:6px 2px}#filters select{max-width:none}}
+@media(max-width:365px),(max-height:460px){.ovstat{font-size:11px}.ovstat b{font-size:14px}.qs button{font-size:11px}.qs button strong{font-size:16px}.qbox,.overlap{padding:9px}#modes button{font-size:12px;padding:5px 2px}}
+@media(max-height:520px) and (orientation:landscape){#filters select{max-width:94px}#modes button{padding:4px 2px}#modes .longmode{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ #modes{flex:1;max-width:440px}#modes button{flex:1;min-height:29px}
+}
+@media(min-width:540px) and (max-width:760px) and (orientation:landscape){
+ #bar #filters{width:auto;max-width:55%}#bar #modes{width:auto}
+}
 </style></head><body>
-<header><div id="logo"></div><div><b>淡水跨年煙火 <em>2027</em></b><small>淡水 × 八里　／　九船觀賞地圖 V6</small></div><div class="fill"></div><div class="date">12.31　20:27<small>13 分 14 秒　·　9 座平台</small></div><button onclick="info.showModal()">說明</button><button id="shareBtn" onclick="openShare()">分享</button></header>
+<header><div id="logo"></div><div><b>淡水跨年煙火 <em>2027</em></b><small>淡水 × 八里　／　九船觀賞地圖 V7</small></div><div class="fill"></div><div class="date">12.31　20:27<small>13 分 14 秒　·　9 座平台</small></div><button onclick="info.showModal()">說明</button><button id="shareBtn" onclick="openShare()">分享</button></header>
 <div id="bar"><div id="modes"></div><div id="filters"></div></div>
 <div id="cameraBar"></div><div id="weather"><span id="wxFallback" hidden></span><button id="wxOpen" onclick="showWx()"></button><small id="wxSide"></small><a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank">降雨雷達 ↗</a></div><div id="wxAlert" hidden role="status"></div>
 <dialog id="wx"><button style="float:right" onclick="this.parentElement.close()">關閉</button><h2>淡水河口風雨</h2><div id="wxContent"></div>
@@ -1112,8 +1153,15 @@ summary{cursor:pointer;color:var(--ice);padding:10px 0}@media(max-width:760px) a
 <div class="row"><span>2.4 km 九船總展幅</span><b id="span24"></b></div>
 <p>2 公里面寬下，我看全景偏好距離 1.2–1.6 公里，想感受包圍感則偏好 500–900 公尺。站位偏離中線、河道彎曲及花火外緣都會改變構圖。這裡只作示範，不會改動選點或分數。</p></details>
 <h3>三層視野與九船顏色</h3><p>三層扇形都以同一方向為中心。綠色左右各 30°，藍色延伸至 45°，紫色延伸至 60°，灰色需轉頭。藍色累計含綠色，紫色累計含綠色及藍色。這是構圖假設，非生理視力測量。橘色提示表示站位可能有遮蔽，沒有逐船遮擋資料。</p><p>地圖只採用一組船位。依照<a href="https://www.fyfw.com.tw/2027-simulator/" target="_blank" rel="noopener">福育模擬器</a>的間隔設定，9 艘船依序相距 300 公尺，首尾共 8 段、2.4 公里。以提供的四角座標檢查界內位置。圖中船號用於構圖比對，未確認實際船位或官方編號。<a href="https://www.klcg.gov.tw/wSite/public/Attachment/00906/f1793849314728.pdf" target="_blank" rel="noopener">戒護圖參考</a></p>
-<p>全景、沉浸、拍攝與雨天共用同一條船列。一般排名整數同分並列，一鏡拍全先比相疊對數，再比綜合分。對準⑤以第 5 艘為準，手動角度只改變取景。</p>
-<h3>分數與取景</h3><p>全景與沉浸各以視野 20、風況 25、張角 22、距離 8、仰角 10、空間 10、坡度 5 分試算。地形沿用舊船列的 41 條視線作近似，未逐船重測。風向指風吹來的方向，煙霧只示意下風方向。無風仍可能積煙。</p>
+<p>專注、全景、沉浸、拍攝與雨天共用同一條船列。一般排名整數同分並列，一鏡拍全先比相疊對數，再比綜合分。對準⑤以第 5 艘為準，手動角度只改變取景。</p>
+<h3>涵蓋數和觀賞品質怎麼看？</h3>
+<p>三個角度用來比較同向的水平涵蓋數。九個爆點中心都落在 60° 內時，三欄都會是 9／9。品質另按各模式的建議方向評估。手動轉向只改涵蓋數和取景，九船示意與排名維持整場比較。</p>
+<p>同高、同時爆開時，每朵依距離與假設花徑換算視半徑。逐對比較方位和仰俯角合成的球面夾角，低於兩朵視半徑之和就算一對重疊。每朵取最小的「中心夾角 ÷ 兩半徑之和」，最高取 1，作為分離程度。重疊越深，扣分越多。整排分離程度為九朵平均。圖中視直徑以角度表示，畫面採方位、仰角展開，極近處與高仰角可能失真。</p>
+<p><b>專注觀看</b>　逐度找出 60° 內合計表現最好的三朵，分離 40 分、大小 30 分，視直徑達 12° 取得大小滿分。不足三朵以零補足。</p>
+<p><b>全景觀賞</b>　90° 最多涵蓋中心數占 20 分，整排分離 30 分，展幅 20 分。70–95° 取滿，較窄按展幅除以 70°，較寬按 95° 除以展幅。</p>
+<p><b>沉浸體驗</b>　整排展幅 30 分，120° 達上限。最大的三朵按視直徑平均計 25 分，每朵以 24° 封頂。整排分離 15 分。</p>
+<p>三種評分都加入 30 分環境條件，按地形 20、風煙 25、空間 10、坡度 5、仰俯 10 共 70 分等比例換算。這些權重與門檻為本站模擬假設。實際施放節奏、花形與遮擋仍有變數，未確認水面與倒影。</p><p>
+地形沿用舊船列的 41 條視線作近似，未逐船重測。風向指風吹來的方向，煙霧只示意下風方向。無風仍可能積煙。</p>
 <p>手機用橫拍 24 / 13 mm 等效鏡頭，水平 74° / 108°，防震示例 66° / 96°。以花徑 100、200 或 400 m 同時同高爆開做壓力測試。預設 200 m，非實測。橫拍 16:9，仰俯設定為最近船爆點仰俯角的一半，兩種倍率共用。以水平與垂直四邊判斷中心及花緣。綜合構圖逐度找出中心最多、再比較完整朵數的朝向。一鏡拍全只排名九朵外緣都在畫面內的站位，先比可能相疊對數（少者優先），再比綜合分。水面及低空前景未納入取景保證。臨場則優先比較構圖分數。九朵完整仍可能相疊。每朵依斜距換算視半徑，兩爆點方向夾角小於視半徑和計為一對。預覽用透視投影描繪花緣。每朵與其他花朵間的最小夾角占相應半徑和比例（最高 1）取平均，評估花朵分離程度。相鄰中心達畫面寬 9% 即給該間隔滿分。<br>綜合構圖依同框數 20、間距 20、花朵分離 15、完整外緣 10、畫面展幅 10、環境 25 分。臨場改為同框 10、間距 15、分離 15、花朵大小 25、展幅 10、環境 25 分。環境沿用地形、風煙、仰角與空間，另沿用原先站位扣分。排名各倍率獨立取景，同向預覽則共用所選方向，手動轉向不改排名。地圖白色虛線顯示水平畫角，實際裁切以取景圖試算。遮擋與眩光仍須現場確認。</p>
 <p>雨天只在可候雨且有回程資料的站位間排序。以既有的候場、撤離及地面條件分數，依下風程度最多扣 12 分，不能據此推斷屋簷遮雨效果。無已核實免費遮雨直看點。雷雨、強陣風或封閉時請放棄戶外。水域戒護 18–21 時，20–21 時勿依賴渡輪，復航及交通以當日公告為準。</p>
 <p>氣象資料失效後會回到手動推演。沒有可用資料時，從此處重試。<button onclick="info.close();showWx()">風雨資料與更新</button><br><a href="https://www.cwa.gov.tw/" target="_blank">中央氣象署</a>　<a href="https://news.ebc.net.tw/event/ntpcny2027/" target="_blank">活動與直播</a></p>
@@ -1212,7 +1260,7 @@ summary{cursor:pointer;color:var(--ice);padding:10px 0}@media(max-width:760px) a
       [3,1.4,80,16,.6,.96,'公園河岸草地','隔河正看，左右展開清楚。只計公園內草地，不含沙灘、潮間帶與車道。']
     ];
     const terrainLimits = [[13, 13, 13, 14, 14, 3, 3, 1, 1, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 20, 19, 4, 1, 2, 4], [54, 52, 50, 48, 46, 44, 42, 40, 38, 36, 34, 32, 30, 28, 26, 22, 19, 16, 15, 6, 2, 2, 1, 2, 1, 1, 1, 5, 9, 12, 12, 11, 11, 12, 12, 12, 13, 13, 14, 16, 32], [124, 121, 117, 114, 110, 107, 103, 100, 97, 93, 90, 86, 83, 79, 76, 72, 69, 66, 62, 59, 55, 52, 48, 45, 42, 38, 35, 32, 29, 26, 11, 3, 1, 2, 2, 2, 4, 5, 6, 9, 15], [0, 0, 0, 0, 0, 0, 0, 4, 12, 12, 10, 0, 0, 0, 0, 13, 11, 9, 5, 0, 0, 0, 0, 154, 153, 152, 151, 150, 149, 148, 147, 146, 145, 144, 142, 141, 140, 139, 138, 137, 136], [0, 0, 0, 1, 2, 3, 6, 15, 32, 36, 38, 42, 46, 34, 35, 36, 37, 38, 39, 41, 45, 47, 51, 54, 56, 58, 59, 61, 64, 66, 68, 71, 73, 75, 78, 80, 82, 85, 81, 83, 85], [305, 300, 295, 291, 286, 281, 277, 272, 267, 263, 258, 253, 248, 244, 239, 234, 230, 225, 220, 215, 211, 206, 201, 197, 192, 187, 183, 178, 173, 169, 164, 159, 155, 168, 163, 158, 152, 147, 142, 137, 132], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 2, 4, 2, 2, 2], [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 4, 2, 2, 2], [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 4, 2, 2, 2]];
-    const wideScale=[[14,20],[29,45],[44,65],[59,85],[80,100],[90,95],[110,85],[130,75],[149,60],[180,45]];
+
     function streetViewUrl(spot) {
       if (spot.street.url) return spot.street.url;
       const params = new URLSearchParams({
@@ -1240,7 +1288,7 @@ const samples=[[25.171429590973496,121.4206067743507],[25.171134627526605,121.42
 let mode=0,wind=45,height=150,phone=0,rain=0,crop=false,aim=null,selected=PUBLIC_SPOTS[4],custom=null,floor=1,alt=4,picking=false,state=1,fog=true,list=false,scouting=false
 const names=['滬尾藝文園區','淡水海關碼頭','油車口木棧道','環遊郡大橋','金色水岸廣場','淡水漁人碼頭','硬漢嶺觀景台','米倉無限廣場','八里漫步廣場','八里左岸公園']
 const access=['19:00–20:40 須手環｜房客或當日消費每滿千元換一張，120 cm 以下依園規。室內候場，草坡露天。紅26 忠烈祠，回程班次待核。','戶外特別管制待核｜室內展館晚間已閉。紅26 紅毛城步行約 3–6 分，回捷運站步行約 25–35 分。','狹窄露天木棧道｜勿占通道，雨天濕滑，夜間開放及回程待核。','合法停留區及回程待核｜橋面無遮雨，不在車道架設設備。','主場依現場分流｜淡水站先用廁所，附近室內候場，再往靠河開放區步行約 8–12 分，不含管制及排隊。捷運回程。','公共區依管制｜商場候雨，木棧道露天。回程搭淡海輕軌，留意排隊。','夜間開放與下山交通待核｜坡陡無可靠遮雨，雨夜不建議。','開放及樹列待核｜露天，避開自行車道。米倉國小附近查紅22 往關渡末班。','觀賞位置待場勘｜木棧道露天，水興公附近查紅13 末班，勿依賴渡輪。','依河岸管制｜草地易積水，彩虹步道旁保留通道。查紅13 或渡船頭紅22 回程。']
-const ink='#ffda96',modesText=['全景觀賞','沉浸體驗','手機拍攝','雨天舒適']
+const ink='#ffda96',modesText=['全景觀賞','沉浸體驗','手機拍攝','雨天舒適','專注觀看']
 let source='manual',manualWind=45,observation=null,packageTime=0,wxMessage='內建預報快照',busy=false
 const eventUTC=Date.parse('2026-12-31T12:27Z'),endUTC=Date.parse('2026-12-31T14:00Z'),hour=3600000
 const weatherURL='https://raw.githubusercontent.com/flykeith-web/tamsui-fireworks/weather-data/weather.json'
@@ -1384,6 +1432,97 @@ const layer=L.layerGroup().addTo(map),mobile=()=>matchMedia("(max-width:760px) a
 let directionMode='auto',handDir=0
 const hues=['#76f2bd','#70c6ff','#c8a1ff','#a2acbd'],titles=['專注','全景','沉浸','轉頭'],limits=[60,90,120]
 const classify=(a,dir)=>{const d=abs(delta(a,dir));return d<=30+1e-8?0:d<=45+1e-8?1:d<=60+1e-8?2:3}
+const eyeModes=[4,0,1], eyeNames=['專注','全景','沉浸'], eyeCache=new Map()
+const isEye=()=>eyeModes.includes(mode)
+const mean=xs=>sum(xs)/max(1,xs.length)
+const oneDec=t=>Number(t).toFixed(1)
+function eyeGeometry({a,b,ds,z,v,lo,hi}){
+ const key=[...ds,b,z,height,diameter].join('|')
+ if(eyeCache.has(key))return eyeCache.get(key)
+ const middle=norm(b+(lo+hi)/2),span=hi-lo
+ const flowers=ds.map((d,i)=>({i,az:norm(a[i]+b),el:v[i],radius:atan2(diameter/2,hypot(d,height-z-1.6))/rad,sep:1,peers:[]}))
+ const pairs=[]
+ for(const u of flowers)for(const t of flowers){
+  if(t.i<=u.i)continue
+  const gap=Math.acos(max(-1,min(1,sin(u.el*rad)*sin(t.el*rad)+cos(u.el*rad)*cos(t.el*rad)*cos((u.az-t.az)*rad))))/rad
+  const ratio=gap/(t.radius+u.radius)
+  if(ratio>=1)continue
+  u.peers.push(t.i);t.peers.push(u.i);pairs.push([u.i,t.i])
+  u.sep=min(u.sep,ratio);t.sep=min(t.sep,ratio)
+ }
+ for(const t of flowers)t.detail=40*t.sep+30*min(1,t.radius/6)
+ const order=[...flowers].sort((p,q)=>q.detail-p.detail)
+ let best=-1,focusDir=0,bestCoverage=0,picks=[]
+ for(let dir=0;dir<360;dir++){
+  const group=order.filter(t=>abs(delta(t.az,dir))<=30+1e-8),top=group.slice(0,3)
+  const score=sum(top.map(t=>t.detail))/3
+  const value=score+group.length*.00001-abs(delta(dir,middle))*1e-8
+  if(value>best){best=value;focusDir=dir;picks=top}
+  bestCoverage=max(bestCoverage,flowers.filter(t=>abs(delta(t.az,dir))<=45+1e-8).length)
+ }
+ const separation=mean(flowers.map(t=>t.sep))
+ const size=mean([...flowers].sort((t,u)=>u.radius-t.radius).slice(0,3).map(t=>min(1,t.radius/12)))
+ const metrics=[
+  [['分離',40*sum(picks.map(t=>t.sep))/3,40],['大小',30*sum(picks.map(t=>min(1,t.radius/6)))/3,30]],
+  [['涵蓋',20*bestCoverage/9,20],['分離',30*separation,30],['展幅',20*min(1,span/70,95/max(.0001,span)),20]],
+  [['展幅',30*min(1,span/120),30],['大小',25*size,25],['分離',15*separation,15]]
+ ]
+ const result={flowers,pairs,middle,span,metrics,focusDir,picks,bestCoverage,separation,independent:flowers.filter(t=>!t.peers.length).length}
+ if(eyeCache.size>700)eyeCache.clear()
+ eyeCache.set(key,result);return result
+}
+function inspectEye(i){
+ mode=eyeModes[i];directionMode='auto';render(true)
+}
+function scoreBreakdown(x){
+ const i=eyeModes.indexOf(mode),e=x.eye
+ return `<small>${eyeNames[i]} · ${e.metrics[i].map(([label,n,total])=>label+' '+oneDec(n)+'／'+total).join(' · ')}<br>環境 ${oneDec(x.common*30/70)}／30，依下列五項合計折算</small>
+ <small>地形 ${oneDec(x.parts[0])}／20 · 風煙 ${oneDec(x.parts[1])}／25<br>空間 ${oneDec(x.parts[2])}／10 · 坡度 ${oneDec(x.parts[3])}／5 · 仰俯 ${oneDec(x.parts[4])}／10</small>`
+}
+function eyeRating(x){
+ if(!x.s.rank||!isEye())return ''
+ const i=eyeModes.indexOf(mode),e=x.eye
+ const note=[
+ '看單朵細節 · 60° 內取 '+e.picks.map(t=>t.i+1).sort((a,b)=>a-b).join('、')+' 號評估大小與分離程度',
+ '看整排編排 · 90° 最多涵蓋 '+e.bestCoverage+' 個中心，再看九朵的分離與展幅',
+ '看包圍感 · 看整排展幅和近處三朵的大小，重疊會扣分'
+ ][i]
+ return `<div class="qbox"><div class="row"><b>觀賞品質</b><small>各模式建議方向 · 滿分 100</small></div><div class="qs">${x.eyeScores.map((n,j)=>`<button style="--qc:${hues[j]}" aria-pressed="${j===i}" onclick="inspectEye(${j})">${eyeNames[j]} <strong>${R(n)}</strong> 分</button>`).join('')}</div><small>${note}</small></div>`
+}
+function eyePlot(e){
+ const scale=1.92, width=360
+ const low=min(0,...e.flowers.map(t=>t.el-t.radius)),high=max(0,...e.flowers.map(t=>t.el+t.radius))
+ const H=max(105,Math.ceil((high-low)*scale+43)),base=H-26+low*scale
+ const X=d=>180+scale*d,Y=h=>base-scale*h
+ const ticks=[-90,-60,-30,0,30,60,90].map(n=>`<path d="M${X(n)} 6V${H-21}" stroke="#6785ad" stroke-opacity=".28" stroke-dasharray="2 4"/><text x="${X(n)}" y="${H-6}" text-anchor="${n===-90?'start':n===90?'end':'middle'}" fill="#a7bed9" font-size="11">${n>0?'+':''}${n}°</text>`).join('')
+ const bursts=e.flowers.map(t=>{
+  const x=X(delta(t.az,e.middle)),y=Y(t.el),r=scale*t.radius,color=t.peers.length?'#ffad79':'#75f5c4'
+  const rays=seq(24,k=>{
+   const a=PI*k/12,dx=cos(a)*r,dy=sin(a)*r,p=k%2?.72:.94
+   return 'M'+(dx*.2).toFixed(1)+' '+(dy*.2).toFixed(1)+'L'+(dx*p).toFixed(1)+' '+(dy*p).toFixed(1)
+  }).join(' ')
+  return `<g transform="translate(${x} ${y})"><title>${t.i+1} 號 · 視直徑 ${oneDec(2*t.radius)}°</title><circle r="${r}" fill="${color}" fill-opacity=".1" stroke="${color}" stroke-width=".7"/><path d="${rays}" stroke="${color}" stroke-opacity=".75" stroke-width=".65"/><circle r="1.1" fill="#fff"/></g>`
+ }).join('')
+ return `<svg class="sky" role="img" aria-label="九朵同時爆開，${e.independent} 朵獨立、${e.pairs.length} 對可能重疊" viewBox="0 0 360 ${H}">${ticks}<path d="M0 ${base}H360" stroke="#7c9cbf" opacity=".5"/>${bursts}</svg>`
+}
+function overlapCard(x){
+ const e=x.eye,hit=9-e.independent
+ return `<section class="overlap"><div class="row"><b>九船同時爆開</b><strong>展幅 ${oneDec(e.span)}°</strong></div>
+ <div class="ovstat"><span>獨立 <b>${e.independent}</b> 朵</span><span>涉及重疊 <b>${hit}</b> 朵</span><span>重疊 <b>${e.pairs.length}</b> 對</span></div>
+ ${eyePlot(e)}
+ <div class="ovdots">${e.flowers.map(t=>`<span class="${t.peers.length?'hit':''}" aria-label="${t.i+1} 號${t.peers.length?'可能重疊':'獨立'}">${t.i+1}</span>`).join('')}</div>
+ <small><span class="separate">● 獨立</span>　<span class="tangled">● 可能重疊</span>　船號依序排列</small>
+ <small>水平固定 180°，0° 為船列視角中點。高度 ${height} m、花徑 ${diameter} m，未扣遮擋。${e.flowers.some(t=>abs(delta(t.az,e.middle))+t.radius>90)?'超出圖框的花緣仍計入。':''}</small>
+ <details><summary>逐船查看重疊與大小</summary>${e.flowers.map(t=>`<div class="ovline"><b>${t.i+1} 號</b><span>視直徑 ${oneDec(2*t.radius)}°</span><span>${t.peers.length?'與 '+t.peers.map(j=>j+1).join('、')+' 號重疊':'獨立'}</span></div>`).join('')}<small>同一朵可能和多朵重疊，每一對只算一次。部分花緣相交時，仍可能辨認不同中心。分時或不同高度施放會改變結果。</small></details></section>`
+}
+function countsOnly({view,dir}){
+ return `<div class="cnt"><div class="row"><b>視角涵蓋數</b><small>朝 ${deg(dir)} · 累計爆點中心</small></div>
+ <div class="cnts">${limits.map((angle,i)=>`<div style="color:${hues[i]}">${titles[i]} ${angle}°<b>${view.counts[i]}／9</b></div>`).join('')}</div>
+ <div class="fleet">${view.zones.map((z,i)=>vessel(i,z)).join('')}</div>
+ <small>灰色需轉頭。只計中心方向，無法判斷遮擋或清晰度。手動轉向只改視角與取景，不改站位評分。</small>
+ ${[1,2,4,5,6,7,8,9].includes(selected.rank)||!selected.rank?'<small class="risk">◆ 遮蔽待核 · '+(selected.rank?sites[selected.rank-1][7]:selected.note)+'</small>':''}</div>`
+}
+
 function coverage(p,dir){
  const zones=fleet.map(q=>classify(bearing(p,q),dir))
  return {zones,counts:limits.map((_,i)=>zones.filter(n=>n<=i).length)}
@@ -1392,6 +1531,7 @@ function viewpoint(){
  const x=metric(selected)
  if(directionMode==='hand')return handDir
  if(directionMode==='center')return x.b
+ if(mode===4)return x.eye.focusDir
  if(mode===2)return x.cams[+(phone===1)].dir
  const middle=norm(x.b+(x.lo+x.hi)/2),angles=x.f.map(q=>bearing(x.p,q))
  let best=-Infinity,dir=middle
@@ -1426,17 +1566,11 @@ function fans({dir}){
   L.polygon(sector(-w/2,w/2),{fill:false,weight:2,color:'#fff',dashArray:'7 5',interactive:false}).addTo(layer)
  }
 }
-function visionSummary({view,dir}){
-
- return `<div class="visionRows"><div class="row"><b>同時涵蓋的施放點</b><small>共用朝向 ${deg(dir)}</small></div>${limits.map((width,i)=>`<div class="sightrow"><b style="color:${hues[i]}">● ${titles[i]} ${width}°</b><div><div style="width:${view.counts[i]/9*100}%;background:${hues[i]}"></div></div><b>${view.counts[i]} / 9</b><small>${R(view.counts[i]/9*100)}%</small></div>`).join('')}</div>
- <div class="set mainSet"><div class="row"><b style="color:${ink}">九船視野</b><small>由西向東</small></div><div class="fleet">${view.zones.map((z,i)=>vessel(i,z)).join('')}</div></div>
- <small>按最窄涵蓋範圍著色，數量累計。灰色需轉頭。只算水平爆點中心，不代表船體或低空效果可見。</small>
- ${[1,2,4,5,6,7,8,9].includes(selected.rank)||!selected.rank?'<small class="risk">◆ 遮蔽待核 · '+(selected.rank?sites[selected.rank-1][7]:selected.note)+'</small>':''}`
-}
+function visionSummary(v){return countsOnly(v)}
 function eyesight(){
  const v=visionData()
  return `<div class="vision"><div class="row"><b id="dirLabel">朝向 ${deg(v.dir)}</b><small>正北 0°／東 90°</small></div>
- <div class="tabs" id="orient">${[mode===1?'沉浸最佳':mode===2?'鏡頭最佳':'全景最佳','對準⑤','手動調整'].map((t,i)=>btn(t,"orient("+i+")",directionMode===['auto','center','hand'][i])).join('')}</div>
+ <div class="tabs" id="orient">${[mode===4?'專注建議':mode===1?'沉浸建議':mode===2?'鏡頭最佳':'全景建議','對準⑤','手動調整'].map((t,i)=>btn(t,"orient("+i+")",directionMode===['auto','center','hand'][i])).join('')}</div>
  <div class="steer"><button aria-label="向左一度" onclick="turnBy(-1)">−</button><input id="turn" aria-label="觀看方位" min="0" max="359" step="1" type="range" value="${R(v.dir)%360}" oninput="rotateView(+this.value)"><button aria-label="向右一度" onclick="turnBy(1)">＋</button></div>
  ${mode===2?'<div id="frames">'+compareFrames(v.dir)+'</div>':''}<div id="summary">${visionSummary(v)}</div></div>`
 }
@@ -1575,13 +1709,14 @@ function metric(s){
  let cams=mode===2?[0,1].map(j=>recommend({a,b,ds,z,p},j)):[cam(0),cam(1)],j=phone===1?1:0,view=cams[j],exp=wind<0?0:sum(samples.map(q=>max(0,cos((bearing(q,p)-wind-180)*rad))**4))/41
  let area=R(l*w*u),visible=terrainLimits[i]?.filter(t=>height>t).length/41,windScore=wind<0?16:16+(9-23*exp)*speedFactor()
  let common=20*visible*c+10*min(1,Math.sqrt(area/800))+5*(1-sl/30)+10*max(0,1-max(0,...v.map(x=>abs(x)-30))/60)+windScore
- let wide=common+.22*wideScale.find(([e])=>min(180,span)<=e)[1]+8*min(1,d/1200,1600/d),close=common+22*min(1,span/95,127/span)+8*min(1,d/500,900/d)
+ const eye=eyeGeometry({a,b,ds,z,v,lo,hi}),eyeScores=eye.metrics.map(row=>s.rank?max(0,min(100,common*30/70+sum(row.map(t=>t[1])))):null)
+ const [focus,wide,close]=eyeScores
  const projections=cams.map(l=>optics({a,b,ds,z},l)),ratings=projections.map(t=>max(0,cameraScore(t,common)-([0,0,2,21,0,26,17,0,3,0][i]||0)))
  let photo=ratings[j]
  let wet=[[87,78,32,12,94,71,4,55,43,51],[65,35,8,3,75,61,0,26,18,20],[0,0,0,0,0,0,0,0,0,0]][rain][i]
- let raw=s.rank?[wide,close,max(0,photo),max(0,wet-12*exp*speedFactor())][mode]:null,score=s.rank?R(raw):null
+ let raw=s.rank?[wide,close,max(0,photo),max(0,wet-12*exp*speedFactor()),focus][mode]:null,score=s.rank?R(raw):null
  let parts=[20*visible*c,windScore,10*min(1,Math.sqrt(area/800)),5*(1-sl/30),10*max(0,1-max(0,...v.map(x=>abs(x)-30))/60)]
- return {a,cam,projections,ratings,s,p,f,ds,d,b,near,span,v,lo,hi,cams,view,exp,area,sl,z,score,raw,wide,close,parts,common,wet}
+ return {a,cam,projections,ratings,s,p,f,ds,d,b,near,span,v,lo,hi,eye,eyeScores,cams,view,exp,area,sl,z,score,raw,wide,close,parts,common,wet}
 }
 
 const restrictedNote=['須手環','管制待核','狹窄露天','停留待核','依現場分流','依管制','夜間待核','開放待核','回程待核','回程待核']
@@ -1625,7 +1760,8 @@ function siteNotes(x){
   note=`<small class="street">街景初始約 ${deg(h)}，${dist(p,from)>2?'離標記約 '+R(dist(p,from))+' m':'與站位同一標記'}。看向⑤<br>${target}<br>方向按連結估算，實際開啟視角可能不同。</small>`
  }
  if(!s.rank)return note
- let extra=mode<2?`<small>地形視野 ${parts[0].toFixed(1)}／20 · 風煙 ${parts[1].toFixed(1)}／25<br>空間 ${parts[2].toFixed(1)}／10 · 坡度 ${parts[3].toFixed(1)}／5 · 仰俯 ${parts[4].toFixed(1)}／10<br>張角與距離 ${(x.raw-common).toFixed(1)}／30</small>`:mode===2?`<small>環境 ${(common*25/70).toFixed(1)}／25。構圖與站位扣分依鏡頭評估，轉向不重排。${goal===2?'九朵完整才排名，同框後優先減少重疊。':''}</small>`:`<small>場地基準 ${x.wet} 分，依下風暴露調整。進場與回程限制優先。</small>`
+ let extra=isEye()?scoreBreakdown(x)
+:mode===2?`<small>環境 ${(common*25/70).toFixed(1)}／25。構圖與站位扣分依鏡頭評估，轉向不重排。${goal===2?'九朵完整才排名，同框後優先減少重疊。':''}</small>`:`<small>場地基準 ${x.wet} 分，依下風暴露調整。進場與回程限制優先。</small>`
  let round=n=>n>=100?R(n/10)*10:R(n)
  return note+`<details class="calc"><summary>空間、站位與評分依據</summary>
  <small>參考海拔 ${z} m · 坡度 ${sl}° · 可用面積 ${area?area+' m²':'待核'}<br>${area?'以每人 1.5–2 m² 粗估約 '+round(area/2)+'–'+round(area/1.5)+' 人，未扣人潮或臨時管制，非核定容量。':'此處不估計人數。'}</small>${extra}
@@ -1638,8 +1774,8 @@ function controls(){
 
  wxBar()
 
- $('modes').innerHTML=modesText.map((l,i)=>btn(`<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="${['M2 12Q12 -3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0','M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4','M6 2h12v20H6zM10 19h4','M2 13a10 10 0 0 1 20 0H2m10-10V1m0 12v6a3 3 0 0 0 6 0'][i]}"/></svg>`+l,'changeMode('+i+')',i===mode)).join('')
- $('filters').innerHTML=(mode===2?'':mode===3?select('雨勢',[[0,'間歇小雨'],[1,'持續降雨'],[2,'強風斜雨']],rain,'rain'):'')+select('來風方向',[...(source==='manual'?([45,-1,0,90,135,180,225,270,315].includes(wind)?[]:[[wind,'推演 '+wind+'°']]):[[wind,sourceNames[source]+' '+(wind<0?'無風':wind+'°')]]),[45,'東北風推演'],[-1,'無風'],[0,'北風'],[90,'東風'],[135,'東南風'],[180,'南風'],[225,'西南風'],[270,'西風'],[315,'西北風']].filter((a,i)=>source==='manual'||!i||a[0]!==wind),wind,'wind')+select('爆點高度',[100,150,200,300].map(x=>[x,'高度 '+x+'m']),height,'height')
+ $('modes').innerHTML=[4,0,1,2,3].map(i=>btn(`<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="${['M2 12Q12 -3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0','M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4','M6 2h12v20H6zM10 19h4','M2 13a10 10 0 0 1 20 0H2m10-10V1m0 12v6a3 3 0 0 0 6 0','M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'][i]}"/></svg>`+modesText[i].slice(0,2)+'<span class="longmode">'+modesText[i].slice(2)+'</span>','changeMode('+i+')',i===mode)).join('')
+ $('filters').innerHTML=(mode===2?'':mode===3?select('雨勢',[[0,'間歇小雨'],[1,'持續降雨'],[2,'強風斜雨']],rain,'rain'):'')+select('來風方向',[...(source==='manual'?([45,-1,0,90,135,180,225,270,315].includes(wind)?[]:[[wind,'推演 '+wind+'°']]):[[wind,sourceNames[source]+' '+(wind<0?'無風':wind+'°')]]),[45,'東北風推演'],[-1,'無風'],[0,'北風'],[90,'東風'],[135,'東南風'],[180,'南風'],[225,'西南風'],[270,'西風'],[315,'西北風']].filter((a,i)=>source==='manual'||!i||a[0]!==wind),wind,'wind')+select('爆點高度',[100,150,200,300].map(x=>[x,'高度 '+x+'m']),height,'height')+(isEye()?select('假設花徑',[100,200,400].map(v=>[v,'花徑 '+v+'m']),diameter,'diameter'):'')
 }
 function statusBar(){
  $('hint').hidden=!picking;if(picking)$('hint').textContent='點選位置試算 · 再按選點取消';$('pick').classList.toggle('on',picking);$('map').style.cursor=picking?'crosshair':''
@@ -1652,8 +1788,8 @@ function pin(p,html,size,idx,title,fn,anchor){
 }
 function getShare(){
  const q=new URLSearchParams()
- q.set('v','6');q.set('mode',scouting?'scout':'public')
- q.set('view',['wide','immersive','camera','rain'][mode])
+ q.set('v','7');q.set('mode',scouting?'scout':'public')
+ q.set('view',['wide','immersive','camera','rain','focus'][mode])
  q.set('height',height);q.set('wind',wind<0?0:1);q.set('from',wind)
  q.set('intensity',speedFactor().toFixed(3))
  if(selected!==custom)q.set('spot',scouting&&!scouts.includes(selected)?'A':!scouting&&scouts.includes(selected)?'pub-5':selected.id)
@@ -1664,7 +1800,7 @@ function getShare(){
 function openShare(){
  const local=location.protocol==='file:'
  $('shareValue').value=(local?'':location.origin+location.pathname)+'?'+getShare()
- $('shareHelp').textContent=(local?'本機版請將設定碼傳給同樣使用 V6 的人，從「分享」貼上並套用。':'可傳送此連結，或貼入其他地圖設定。')+'風況固定為分享當下的推演值。定位與自選座標不會分享。'
+ $('shareHelp').textContent=(local?'本機版請將設定碼傳給同樣使用 V7 的人，從「分享」貼上並套用。':'可傳送此連結，或貼入其他地圖設定。')+'風況固定為分享當下的推演值。定位與自選座標不會分享。'
  $('shareMsg').textContent=selected===custom?'自選站位僅分享設定，將開啟清單。':''
  $('shareDialog').showModal()
 }
@@ -1687,14 +1823,14 @@ function restoreView(q){
  if(!q.has('spot')&&!q.has('view')&&!q.has('mode')&&!q.has('wind')&&!q.has('height'))return false
  const num=(key,values,fallback)=>q.has(key)&&values.includes(+q.get(key))?+q.get(key):fallback
  const b=key=>!!num(key,[0,1],0)
- const hasSettings=['5','6'].includes(q.get('v'))
- mode=max(0,['wide','immersive','camera','rain'].indexOf(q.get('view')))
+ const hasSettings=['5','6','7'].includes(q.get('v'))
+ mode=max(0,['wide','immersive','camera','rain','focus'].indexOf(q.get('view')))
  height=num('height',[100,150,200,300],150)
 
  phone=+b('phone');diameter=num('diameter',[100,200,400],200)
  goal=num('goal',[0,1,2],0);crop=b('crop');completeness=goal===2?0:num('completeness',[0,1,2],0)
  rain=num('rain',[0,1,2],0);scouting=q.get('mode')==='scout'
- restricted=q.get('v')!=='6'||q.get('zone')!=='0';fog=q.get('fog')!=='0'
+ restricted=!['6','7'].includes(q.get('v'))||q.get('zone')!=='0';fog=q.get('fog')!=='0'
  selected=(scouting?scouts:PUBLIC_SPOTS).find(s=>s.id===q.get('spot'))||(scouting?scouts[0]:PUBLIC_SPOTS[4])
  list=b('list')||!q.has('spot');custom=null;picking=false
  directionMode='auto'
@@ -1702,7 +1838,7 @@ function restoreView(q){
  else if(q.has('dir')&&Number.isInteger(+q.get('dir'))&&valid(+q.get('dir'),0,359)){directionMode='hand';handDir=+q.get('dir')}
  source='manual';wind=manualWind=q.get('wind')==='0'?-1:hasSettings&&Number.isInteger(+q.get('from'))&&q.has('from')&&valid(+q.get('from'),0,359)?+q.get('from'):45
  snapshotFactor=hasSettings&&q.has('intensity')&&valid(+q.get('intensity'),0,1)?+q.get('intensity'):1
- wxWarning=q.get('v')==='6'?'分享時的風況已固定，切換風向可重新推演':'已還原舊版選擇，改用管制區內九船重新計算'
+ wxWarning=q.get('v')==='7'?'分享時的風況已固定，切換風向可重新推演':'已還原舊版選擇，改以 V7 觀賞品質重算'
  return true
 }
 let restricted=true;function draw(){
@@ -1750,7 +1886,7 @@ function changeMode(i){
  mode=i;list=true;aim=null
  if(mode===2&&goal===2)completeness=0
  level(mobile()?2:1);render()
- mapEvent(['view_panorama','view_immersive','view_camera','view_rain'][i])
+ mapEvent(['view_panorama','view_immersive','view_camera','view_rain','view_focus'][i])
 }
 function choose(s,fromRank=false){
  geoRequest++;if(fromRank||s!==selected)directionMode='auto'
@@ -1775,6 +1911,7 @@ function rankList(){
  let rows=scouting?scouts.map(s=>metric(s)):ranks()
  let header='<div class="compare one"><small>'+(scouting?'位置及視角':mode===2?'站位與建議朝向':mode===3?'站位與回程':'站位與水平張角')+'</small><small>'+(scouting?'待場勘':mode===2&&goal===2?'綜合分':'評分')+'</small></div>'
  let prefix='',others=[]
+ if(!scouting&&isEye())prefix=`<div class="eyetip">${['專注比較 60° 內細節最好的三朵。','全景比較 90° 涵蓋數、整排分離程度與展幅。','沉浸比較整排展幅、近處大小與分離程度。'][eyeModes.indexOf(mode)]}同高齊放，花徑 ${diameter} m，分數包含環境條件。</div>`
  if(!scouting&&mode===2){
    const c=[rows.length,rows.filter(x=>x.projections[phone].n===9).length,rows.filter(x=>x.projections[phone].fit===9).length]
    if(goal===2){
@@ -1800,7 +1937,7 @@ function rankList(){
    info=`<small class="pair"><span class="${phone===0?'current':''}">1× ${R(x.ratings[0])}</span><span class="${phone===1?'current':''}">0.5× ${R(x.ratings[1])}</span></small><small>中心 ${q.n}/9 · 完整 ${q.fit}/9<br>${q.hits} 對可能相疊 · ${deg(x.cams[phone].dir)}<br>${restrictedNote[s.rank-1]}</small>`
   }else if(!s.rank)info=`<small>${x.span}° · 待場勘，不計分</small>`
   else if(mode===3)info=`<small>${access[s.rank-1].replace('｜',' · ')}</small>`
-  else info=`<small>${x.span}° · 距⑤ ${(x.d/1000).toFixed(2)} km · ${restrictedNote[s.rank-1]}</small>`
+  else info=`<small>${oneDec(x.eye.span)}° · 距⑤ ${(x.d/1000).toFixed(2)} km · ${restrictedNote[s.rank-1]}</small><small class="ovrank">九朵齊放 · 獨立 ${x.eye.independent} 朵 · 重疊 ${x.eye.pairs.length} 對</small>`
   const target=s.rank?'PUBLIC_SPOTS['+(s.rank-1)+']':"scouts.find(s=>s.id=='"+s.id+"')"
   return `<button class="entry compare one ${s===selected?'active':''}" onclick="pickList(${target})"><span><b>${s.rank?(x.rank??'—'):s.id}　${names[s.rank-1]||s.name}</b>${info}</span>${s.rank?cell(x):''}</button>`
  }
@@ -1819,7 +1956,7 @@ function details(x){
  let noRank=mode===3&&rain===2,customized=s===custom
  let angle=a=>(a<0?'俯':'仰')+abs(a).toFixed(1)+'°'
  let nearby=PUBLIC_SPOTS.slice().sort((a,b)=>dist(a.coords,p)-dist(b.coords,p))[0]
- return (s.rank?entryNote(s,r):'')+eyesight()+(customized?`<div class="card">地面海拔 <input aria-label="地面海拔" type="number" value="${alt}" onchange="updateHome(+this.value,floor)"> m　樓層 <input aria-label="樓層" type="number" value="${floor}" onchange="updateHome(null,+this.value)"><small>換點時重設為海拔 4 m、1 樓。最近正式點為 ${nearby.name}，直線約 ${R(dist(nearby.coords,p))} m。每層 3 m，眼高 1.6 m。海拔請自行調整，未核實建物、地面及合法進場。</small></div>`:'')+
+ return (s.rank?entryNote(s,r):'')+eyeRating(x)+(isEye()?overlapCard(x):'')+eyesight()+(customized?`<div class="card">地面海拔 <input aria-label="地面海拔" type="number" value="${alt}" onchange="updateHome(+this.value,floor)"> m　樓層 <input aria-label="樓層" type="number" value="${floor}" onchange="updateHome(null,+this.value)"><small>換點時重設為海拔 4 m、1 樓。最近正式點為 ${nearby.name}，直線約 ${R(dist(nearby.coords,p))} m。每層 3 m，眼高 1.6 m。海拔請自行調整，未核實建物、地面及合法進場。</small></div>`:'')+
  `${s.rank?'':'<p>'+s.note+'</p>'}
  <div class="grid">${[['中心距離',R(d)+' m'],['最近船 '+(near+1)+' 號',R(ds[near])+' m'],['水平張角',span+'°'],['中心方位',deg(b)],['中心視線',angle(v[4])],['最近船方向',deg(bearing(p,x.f[near]))],['最近船視線',angle(v[near])],['最低視線',angle(min(...v))],['最高視線',angle(max(...v))]].map(([l,t])=>`<div><small>${l}</small>${t}</div>`).join('')}</div>
  <div class="tabs">${s.street?link('Google 街景',streetViewUrl(s)):''}${link('地圖定位','https://www.google.com/maps?q='+p.join(','))}${btn('聚焦','fit()')}</div>
@@ -1847,7 +1984,7 @@ function render(keep=false){
  controls();statusBar()
  const scroll=$('scroll'),prev=scroll.scrollTop,r=ranks().find(t=>t.s===selected),stop=mode===3&&rain===2
  const title=list?stop?'暫停戶外推薦':scouting?'待場勘 · 4 處':(mode===2?lensLabel(phone)+' '+goals[goal]:modesText[mode])+'排名':names[selected.rank-1]||selected.name
- const subtitle=(mode===2&&!list?lensLabel(phone)+' · ':'')+(list?scouting?'不列排名':'9 艘 · 2.4 km · 推估':stop?'不建議戶外':r?.rank?'第 '+r.rank+' 名　'+r.score+' 分':r?reason(r):'不列排名')
+ const subtitle=(isEye()&&!list&&r?eyeNames[eyeModes.indexOf(mode)]+' · ':mode===2&&!list?lensLabel(phone)+' · ':'')+(list?scouting?'不列排名':'9 艘 · 2.4 km · 推估':stop?'不建議戶外':r?.rank?'第 '+r.rank+' 名　'+r.score+' 分':r?reason(r):'不列排名')
  $('heading').innerHTML=`<div><b>${title}</b><small>${subtitle}</small></div>${btn(list?'回到站位':'看排名','listToggle()')}</div>`
  const tabs=`<div class="tabs">${btn('正式 10 處','scouting=false;render()',!scouting)}${btn('待場勘 4 處','scouting=true;render()',scouting)}</div>`
  scroll.innerHTML=(mode===3?rainIntro():'')+(list?stop?'':tabs+rankList():details(metric(selected)))+
