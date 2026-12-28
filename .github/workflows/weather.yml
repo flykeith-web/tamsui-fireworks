@@ -23,61 +23,98 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.window.outputs.open == 'true'
       - name: Refresh data
+        id: refresh
         if: steps.window.outputs.open == 'true'
         env:
           CWA_KEY: ${{ secrets.CWA_KEY }}
         run: |
           cat > "$RUNNER_TEMP/update.py" <<'PYWEATHER'
-          """Collect public weather for the fixed Tamsui waterfront. Never store credentials."""
-          from urllib.request import Request,urlopen
-          from pathlib import Path
           from datetime import datetime,timezone
-          import os,json,math
-          from urllib.parse import urlencode
+          from pathlib import Path
+          from urllib.request import Request,urlopen
           from urllib.error import HTTPError
-          def request(url,headers=None):
-              req=Request(url,headers={'User-Agent':'TamsuiFireworks/1.1 https://github.com/flykeith-web/tamsui-fireworks',**(headers or {})})
+          from urllib.parse import urlencode
+          import os,math,json
+          def request(url):
+              req=Request(url,headers={'User-Agent':'TamsuiFireworks/2.0 https://github.com/flykeith-web/tamsui-fireworks'})
               with urlopen(req,timeout=20) as r:return json.load(r)
-          def number(v,lo,hi):
-              try:
-                  n=float(v)
-                  if lo<=n<=hi and math.isfinite(n):return n
-              except (TypeError,ValueError):pass
-          def station(data):
-              t=next(s for s in data['records']['Station'] if str(s['StationId'] if 'StationId' in s else s.get('StationID'))=='466900')
-              w=t['WeatherElement']
-              stamp=datetime.fromisoformat(t['ObsTime']['DateTime'])
-              if not stamp.tzinfo:raise ValueError()
-              return dict(time=stamp.isoformat(),speed=number(w.get('WindSpeed'),0,100),direction=number(w.get('WindDirection'),0,360),temp=number(w.get('AirTemperature'),-40,60),gust=number(w.get('GustInfo',{}).get('PeakGustSpeed'),0,120),total=number(w.get('Now',{}).get('Precipitation'),0,5000))
+          def age(x):
+              try:return now.timestamp()-datetime.fromisoformat(x['time']).timestamp()
+              except Exception:return math.inf
+          def valid(x):
+              return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
+          def wind(x):
+              v,d=x.get('speed'),x.get('direction')
+              return valid(v) and 0<=v<=100 and (v<.5 or valid(d) and 0<=d<=360)
+          def field(obj,path,lo,hi):
+              for k in path.split('.'):
+                  if not isinstance(obj,dict) or k not in obj:return None,'absent'
+                  obj=obj[k]
+              wrapped=False
+              if isinstance(obj,dict):
+                  for name in ['value','Value','#text']:
+                      if name in obj:obj=obj[name];wrapped=True;break
+              if obj is None or obj=='':return None,'blank'
+              if not isinstance(obj,(int,float,str)) or isinstance(obj,bool):return None,'unexpected_type'
+              if str(obj).strip() in ('X','T'):return None,str(obj).strip()
+              try:n=float(obj)
+              except ValueError:return None,'nonnumeric'
+              if n in (-99,-98) or (path=='WindDirection' and n==990):return None,str(int(n))
+              if not lo<=n<=hi:return None,'range'
+              return n,'wrapped' if wrapped else 'ok'
+          def parse(raw,feed,diag):
+              stations=raw['records']['Station']
+              if isinstance(stations,dict):stations=[stations]
+              rows=[s for s in stations if str(s.get('StationId',s.get('StationID')))=='466900']
+              if not rows:diag['state']='no_station';return
+              s=max(rows,key=lambda r:r['ObsTime']['DateTime'])
+              dt=datetime.fromisoformat(s['ObsTime']['DateTime'])
+              if not dt.tzinfo:raise ValueError()
+              x={'time':dt.isoformat(),'feed':feed}
+              diag['time']=x['time']
+              w=s.get('WeatherElement',{})
+              diag['fields']={}
+              for name,k,lo,hi in [('speed','WindSpeed',0,100),('direction','WindDirection',0,360),('temp','AirTemperature',-40,60),('gust','GustInfo.PeakGustSpeed',0,120),('total','Now.Precipitation',0,5000)]:
+                  if name=='total' and isinstance(w,dict) and 'Now' not in w:k='Precipitation'
+                  x[name],diag['fields'][name]=field(w,k,lo,hi)
+              diag['state']='missing_wind' if not wind(x) else 'expired' if not -300<=age(x)<2700 else 'valid'
+              if wind(x) and age(x)>=-300:return x
           def run():
               path=Path('weather.json')
               data=json.loads(path.read_text()) if path.exists() else {}
-              success=False
+              old=data.get('obs') or {}
+              candidates=[(old,'cached')] if wind(old) and -300<=age(old)<86400 else []
               key=os.getenv('CWA_KEY','').strip()
-              if key:
+              checks=[]
+              for feed in ['O-A0003-001','O-A0001-001']:
+                  d={'feed':feed}
+                  checks.append(d)
+                  if not key:d['state']='missing_secret';break
                   try:
-                      url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0003-001?'+urlencode(dict(StationId='466900',format='JSON',Authorization=key))
-                      obs=station(request(url))
-                      data['obs']=obs
-                      print('CWA station 466900 returned a record at', obs['time'])
-                      success=True
-                  except HTTPError as e:print('::warning::CWA HTTP status', e.code)
-                  except (ValueError,KeyError,StopIteration,TypeError):print('::warning::CWA did not return the expected station data')
-                  except Exception:print('::warning::CWA request failed')
-              else:print('::warning::CWA_KEY not available')
-              now=datetime.now(timezone.utc)
+                      url='https://opendata.cwa.gov.tw/api/v1/rest/datastore/'+feed+'?'+urlencode(dict(StationId='466900',format='JSON',Authorization=key))
+                      x=parse(request(url),feed,d)
+                      if x:candidates.append((x,'10min' if feed=='O-A0003-001' else 'hourly'))
+                      if d['state']=='valid':break
+                  except HTTPError as e:d['state']='http_'+str(e.code)
+                  except (ValueError,KeyError,TypeError,AttributeError):d['state']='schema'
+                  except Exception:d['state']='network'
+              x,status=min(candidates,key=lambda pair:(age(pair[0]),pair[1]=='cached'),default=(None,'unavailable'))
+              if x and age(x)>=2700:status='expired'
+              data.update(obs=x,status=status,checks=checks,checked=now.isoformat())
+              print('466900',status,json.dumps(checks))
+              if status!='10min':print('::warning::Primary observation unavailable or older than saved wind.')
               if now.timestamp()-data.get('last',0)>=3600:
                   try:
                       f=request('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=25.1655&lon=121.4306')['properties']
-                      if f['timeseries']:
-                          data['forecast']=f
-                          data['last']=now.timestamp()
+                      if f['timeseries']:data.update(forecast=f,last=now.timestamp())
                   except Exception:print('::warning::MET Norway forecast unavailable.')
-              if not data:raise RuntimeError('No weather response')
-              path.write_text(json.dumps(data,separators=(',',':')))
-              if not success and os.getenv("GITHUB_EVENT_NAME")!="schedule":
-                  raise SystemExit("No new CWA station reading. Check preceding warning.")
-          if __name__=='__main__':run()
+              output=json.dumps(data,separators=(',',':'),allow_nan=False)
+              if key and key in output:raise SystemExit('Unsafe payload')
+              path.write_text(output)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as fh:print('status='+status,file=fh)
+          if __name__=='__main__':
+              now=datetime.now(timezone.utc)
+              run()
           PYWEATHER
           if git ls-remote --exit-code origin refs/heads/weather-data; then
             git fetch --depth=1 origin refs/heads/weather-data
@@ -93,3 +130,9 @@ jobs:
             git commit -m 'Refresh Tamsui weather'
             git push origin HEAD:refs/heads/weather-data
           fi
+
+      - name: Verify usable wind after saving diagnostics
+        if: steps.refresh.outputs.status == 'unavailable' || steps.refresh.outputs.status == 'expired'
+        run: |
+          echo "::error::No usable Tamsui wind. See checks in weather.json."
+          exit 1
